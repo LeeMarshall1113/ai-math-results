@@ -2,13 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23748157.svg)](https://doi.org/10.5281/zenodo.23748157)
 
-**Thirteen computer-assisted mathematical results, each shipped with its certificates and a checker you can run yourself.**
+**Sixteen computer-assisted mathematical results, each shipped with its certificates and a checker you can run yourself**, plus a series of December 2026 papers on the invariant subspace problem (see [Proof papers](#proof-papers-december-2026)).
 
 By Lee Marshall, produced with AI assistance (Claude, Anthropic). The rule of this repository: you should not have to trust us. Every folder states exactly what is proved, what earlier work exists, and what the check does and does not cover.
 
 **Not a mathematician?** Try the [interactive page](https://leemarshall1113.github.io/ai-math-results/) (four of the problems as things you can play with), or read [In plain words](PLAIN-LANGUAGE.md): what each result says, why it mattered, and why a computer-checked proof can be trusted.
 
-**Status at a glance:** 2 results reviewed by a domain expert · 2 with Lean 4 components · 6 with proofs checked by the formally verified checker `cake_lpr` · none peer reviewed by a journal yet.
+**Status at a glance:** 2 results reviewed by a domain expert · 2 with Lean 4 components · 7 with proofs checked by the formally verified checker `cake_lpr` · none peer reviewed by a journal yet.
 
 ## Start here: check one in a minute
 
@@ -20,6 +20,20 @@ cd ../../polygon-n4/proof/indep3 && python -I check3.py                        #
 ```
 
 ## Headline results
+
+### New (December 2026): affine maps that collapse no orbit
+A negative answer to a question asked by Frick (2017) and by Blagojević, Frick and Sadovek (2026): for every r divisible by 6, 10 or 14, every dimension d ≥ 1 and every k in the range from their threshold up to rd/2, there is an affine map from the k-fold join of the 2r-cycle to ℝ^d, with integer vertex labels, that collapses no Z/r-orbit. Explicit base cases r = 6, 10, 14 plus a lifting argument.
+
+- **Evidence:** exact verification of each base case (r = 10: all 320,000 face representatives; r = 14: a certificate with rigorous error bounds, plus an independent exact replay of about 964 million faces); hostile AI referee reads. Not yet peer reviewed.
+- **Check:** `python verify.py`, `python verify10.py`, `python verify14.py` in the repository (each under 10 s).
+- **Links:** [repository](https://github.com/LeeMarshall1113/affine-orbit-collapse) · [release v2.0](https://github.com/LeeMarshall1113/affine-orbit-collapse/releases/tag/v2.0)
+
+### New (December 2026): graphs with no triangles or 4-cycles (Erdős #573)
+limsup ex(n, {C3, C4}) / (n/2)^{3/2} ≥ 1.0000968…, up from 1.0000452… (Howe, Huffman, Kohlmeyer and Kruer, Nov 2026). Their construction and girth proof are used unchanged; the improvement is a larger parameter set that their argument allows.
+
+- **Evidence:** exact rational constants; an exact girth ≥ 5 check of the full 859,995-vertex graph (about 6 min, one core); hostile AI referee read.
+- **Check:** `python vcheck.py 659 1,2,3,4,5,6,7 1,2,3,4,5,6,7,8,9,10,11` in `code/`.
+- **Links:** [repository](https://github.com/LeeMarshall1113/c3c4-free-bound) · [release v1.0](https://github.com/LeeMarshall1113/c3c4-free-bound/releases/tag/v1.0)
 
 ### Hadwiger covering in ℝ³: 13 copies suffice
 Every convex body in ℝ³ is covered by 13 smaller homothetic copies, so H₃ ≤ 13. The previous published bound was 14 (Prymak, 2023). Also corrects two points in the H₃ ≤ 14 argument.
@@ -61,6 +75,7 @@ No nontrivial positive Collatz cycle has 111 or fewer local minima. An extension
 | Result | Evidence | Check | Folder |
 |---|---|---|---|
 | **Karp's evasiveness conjecture, n = 10 (partial).** A non-evasive monotone graph property on ten vertices must be of Angel–Borja type 5; eight of the nine types are excluded, four of them new. Type 5 is open, so n = 10 is not settled | Exact finite checks on explicit permutation groups, conditional on cited theorems of Smith and Oliver; replayed by the authors only | about 2 min, standard library | [karp10-partial](results/karp10-partial) |
+| **No projective (75,4,12,5) set in PG(3,7).** Equivalently, no two-weight [75,4,63] code over GF(7) with weights 63 and 70 | LRAT proofs checked by `cake_lpr` | see repository | [pg37-two-weight](https://github.com/LeeMarshall1113/pg37-two-weight) |
 | **No torus with 10 convex quadrilateral faces.** The F = 10 case of Grünbaum–Szilassi Conjecture 3.2; with Seamons's 11-face torus (2026) it settles which face counts occur | LRAT proofs checked by `cake_lpr`; two independently written encoders agree | about 2 min | [torus-quad10](results/torus-quad10) |
 | **Geometric thickness of K₁₄ is 4.** With the Dillencourt–Eppstein–Hirschberg upper bound (2000), this completes θ̄(Kₙ) for n ≤ 16 | LRAT proofs checked by `cake_lpr`; two encoders with separate case trees agree | about 1 min (full: 3.5 h) | [thickness-k14](results/thickness-k14) |
 | **Lonely runner, tight instances for 6 and 7 speeds.** Classifies every speed set attaining the bound; answers Perarnau–Serra's Problem 1 for 7 and 8 runners and gives Kravitz's Conjecture 8.3 for 7 and 8 speeds | Strict Malikiosis–Santos–Schymura bound (proved in full) plus prime gates; two independent implementations agree exactly | about 2 h | [lonely-runner-tight-6-7](results/lonely-runner-tight-6-7) |
@@ -70,6 +85,16 @@ No nontrivial positive Collatz cycle has 111 or fewer local minima. An extension
 | **Turán density of K₄⁻:** π(K₄⁻) < 0.28674302. Since superseded by Lidický–Volec (0.2865, arXiv 2610.33850); kept as an exact, checkable certificate | Exact rational flag-algebra certificate | about 25 min | [turan-k4minus](results/turan-k4minus) |
 
 Exact commands are in each folder's README.
+
+## Proof papers (December 2026)
+
+Conventional proofs rather than certificates, each refereed by independent hostile AI reads and not yet peer reviewed. They build on the ℓ² counterexample of Claude (Anthropic, 2 Dec 2026).
+
+- **One operator for every L^p.** A single operator with no non-trivial closed invariant subspace on every L^p[0,1], 1 < p < ∞, and on every separable rearrangement-invariant space (including L^1, Lorentz and Orlicz spaces), with a version on [0,∞). [repository](https://github.com/LeeMarshall1113/isp-lp-reflexive)
+- **Transfer.** Every separable Banach space with a complemented copy of ℓ² carries a transitive operator. [repository](https://github.com/LeeMarshall1113/isp-l2-transfer)
+- **Noncommutative L^p.** The same for the hyperfinite II_∞ factor, L^p([0,1]; S_p) and related spaces. [repository](https://github.com/LeeMarshall1113/isp-noncommutative-lp)
+
+Number theory: [GRH for Hecke L-functions of real quadratic fields](https://github.com/LeeMarshall1113/grh-hecke-real-quadratic) (a conditional extension of Alpöge's method) and [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
 
 ## How a result gets here
 
@@ -96,4 +121,4 @@ If you find an error, a gap, or earlier work we missed, please open an issue. Ea
 
 ## AI disclosure
 
-The work in this repository was generated with AI (Claude, from Anthropic), directed by Lee Marshall. Each result was checked by independent verifiers and attacked by hostile AI referees, whose reports are included where they exist. None of it has been through human peer review unless a result's README says so. Please check the certificates yourself where a check is provided.
+The work in this repository was generated with AI (Claude, from Anthropic; some later results also used OpenAI's Codex), directed by Lee Marshall. Each result was checked by independent verifiers and attacked by hostile AI referees, whose reports are included where they exist. None of it has been through human peer review unless a result's README says so. Please check the certificates yourself where a check is provided.
