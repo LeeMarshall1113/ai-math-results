@@ -6,7 +6,7 @@
 
 **Theorem.** There is no set of points of PG(3,9) that meets every line in exactly 2 or exactly 5 points. Equivalently there is no set of type (2,5) and none of type (5,8) in PG(3,9).
 
-**Corollary (depends on cited theorems).** For every prime power q < 25 and every r >= 3, a set of points of PG(r,q) that meets every line in exactly a or b points (a < b, both occurring) is a point, a hyperplane, or the complement of one. This uses Calderbank-Kantor, Bull. London Math. Soc. 18 (1986), Theorem 12.5 (attributed there to Tallini Scafati) and the type (0,n) result as cited by Napolitano (Contrib. Discrete Math. 3 (2008), Cor. 4.4). We have read Calderbank-Kantor and Napolitano; we have not read Tallini Scafati's own papers.
+**Corollary (depends on cited theorems).** For every prime power q < 25 and every r >= 3, a set of points of PG(r,q) that meets every line in exactly a or b points (a < b, both occurring) is a point, a hyperplane, or the complement of one. This uses Calderbank-Kantor, Bull. London Math. Soc. 18 (1986), Theorem 12.5 (attributed there to Tallini Scafati) and the type (0,n) result as cited by Napolitano (Contrib. Discrete Math. 3 (2008), Cor. 4.4). We have read Calderbank-Kantor and Napolitano; we have read Tallini Scafati's 1976 paper (Rend. Accad. Naz. Lincei 60, 782-788), but not her 1966 or 1972 papers.
 
 ## Source of the problem and prior work
 

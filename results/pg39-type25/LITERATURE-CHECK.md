@@ -150,3 +150,7 @@ Verdict: no prior or conflicting claim found. Read depth: abstracts and search s
 - Innamorati and Zuanni, "On the parameters of two-intersection sets in PG(3,q)", AAPP 96 S2 A7 (2018), doi 10.1478/AAPP.96S2A7 (full text read): sets with two intersection numbers with respect to planes; restates Tallini Scafati's 1976 result on plane numbers; relates line and plane numbers (Lemma 4.2, Theorem 4.7). Does not treat sets of type (m,n) with respect to lines and does not mention the case q = 9, (2,5).
 - Penttila-Royle (1995): no legal open copy found; still not compared.
 - Not reached: Google Scholar, OSF, MathOverflow and GitHub code search directly; MathSciNet and zbMATH.
+
+## Addendum, 2026-12-06: Tallini Scafati 1976 read
+
+The statement in the attribution paragraph above ("I could not read any of Tallini Scafati's own papers") dates from 2026-11-11 and is out of date. Her 1976 paper (Rend. Accad. Naz. Lincei (8) 60 (1976), 782-788) was read on 2026-11-22 (pg39-type25 commit 91b42ba). Its Proposition V gives the explicit parameters (for q = 9: type (2,5) with 260 or 287 points) and quotes the result for lines from her 1972 paper (Rend. Accad. Naz. Lincei 53, 71-81, Proposition XIV). The 1966 and 1972 papers have still not been read.
