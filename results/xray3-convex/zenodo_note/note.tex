@@ -1,0 +1,622 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bd}{\partial}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cone}{\operatorname{cone}}
+
+\title{Six incompatible points force a prism, and the X-ray number of polytopes with few vertices}
+\author{Lee Marshall}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The X-ray number $X(K)$ of a convex body $K\subset\R^3$ is the least number of lines through the
+origin such that every boundary point $x$ has $x+L$ meeting the interior of $K$ for one of them.
+Bezdek and Zamfirescu conjectured $X(K)\le 6$. We prove that if $K$ has six boundary points, no two
+of which are X-rayed by a common line, then $K$ itself is a triangular prism; that the convex hull of
+the six points is a prism is known, and the new part is that $K$ equals that hull. We state the
+conjecture that $X(K)\ge 5$ implies $X(K)=\omega(K)$, where $\omega(K)$ is the largest number of
+pairwise incompatible boundary points; with the first result it would give $X\le 6$ with equality
+only for the prism. We prove this conjecture for all $3$-polytopes with at most $8$ vertices. The
+cases of $7$ and $8$ vertices are computer-assisted: they reduce to finitely many Boolean formulas on the sign
+patterns of facet normals, each a relaxation satisfied by every polytopal counterexample of its class,
+and each refuted by a verified unsatisfiability certificate.
+\end{abstract}
+
+\section{Introduction}
+
+Let $K\subset\R^3$ be a convex body (compact, convex, with nonempty interior). A line $L$ through
+the origin \emph{X-rays} a point $x\in\bd K$ if $x+L$ meets $\inter K$. The \emph{X-ray number}
+$X(K)$ is the least number of lines that together X-ray every point of $\bd K$
+(see Bezdek and Kiss~\cite{BK}). Bezdek and Zamfirescu conjectured that $X(K)\le 3\cdot 2^{d-2}$ in
+$\R^d$, which is $6$ in $\R^3$; the triangular prism shows that $6$ would be sharp. The conjecture is
+proved in the plane~\cite{BK}. In $\R^3$ it is proved for special classes, among them almost smooth
+bodies and bodies of constant width~\cite{BK} and bodies with a plane of symmetry~\cite{Tr}; for
+general convex bodies in $\R^3$ it is open.
+
+Two boundary points are \emph{incompatible} if no line X-rays both. Let $\omega(K)$ be the largest
+size of a set of pairwise incompatible boundary points. Then $X(K)\ge\omega(K)$. We show that if
+$\omega(K)=6$ then $K$ itself is a triangular prism
+(Theorem~\ref{thm:P}); we propose Conjecture~\ref{conj:C}, that $X(K)\ge 5$ implies $X(K)=\omega(K)$,
+which with Theorem~\ref{thm:P} gives $X\le 6$ with equality only for triangular prisms; and we prove
+Conjecture~\ref{conj:C} for every $3$-polytope with at most $8$ vertices (Theorems~\ref{thm:n7} and~\ref{thm:n8}; the
+case of $8$ vertices is computer-assisted).
+
+\section{Incompatible points}
+
+For $x\in\bd K$ let $T_x$ be the closed tangent cone of $K$ at $x$ and
+$N_x=\{n: n\cdot(y-x)\le 0\ \text{for all } y\in K\}$ the normal cone. A line $\R d$ X-rays $x$ iff
+$d$ or $-d$ lies in $\inter T_x$.
+
+\begin{lemma}\label{lem:0}
+Distinct points $x,y\in\bd K$ are incompatible iff
+(a) some supporting plane of $K$ contains both ($x,y$ are \emph{cofacial}), and
+(b) there are distinct parallel supporting planes through $x$ and through $y$
+($x,y$ are \emph{antipodal}).
+\end{lemma}
+
+\begin{proof}
+The points are compatible iff $\inter T_x$ meets $\inter T_y$ or $-\inter T_y$. Two closed convex
+cones with nonempty interior have disjoint interiors iff a plane through $0$ separates them. A
+vector $n$ separating $T_x$ from $T_y$ satisfies $n\in N_x$ and $-n\in N_y$, which is (b); one
+separating $T_x$ from $-T_y$ satisfies $n\in N_x\cap N_y$, which is (a). The converse uses the same
+vectors. In (b) the planes are distinct because $K$ has positive width in every direction.
+\end{proof}
+
+\section{Six incompatible points force a prism}
+
+\begin{theorem}\label{thm:P}
+Let $K\subset\R^3$ be a convex body with six distinct, pairwise incompatible boundary points $S$.
+Then $K=\conv S$, and $K$ is an affine triangular prism $T+[0,w]$, with $T$ a triangle and $w$
+transverse to the plane of $T$. The points of $S$ are its vertices.
+\end{theorem}
+
+\emph{Prior work.} That $Q=\conv S$ is a triangular prism with vertex set $S$ follows from the
+classification of antipodal sets in $\R^3$ by Sch\"urmann and Swanepoel~\cite[Theorem~5.7]{SS}.
+Their theorem allows two kinds of six-point antipodal sets: combinatorial octahedra (with two
+opposite facets parallel) and the skew-prism family, which contains two combinatorial types; the
+argument below identifies the type that survives. The octahedral option is excluded by
+cofaciality: two opposite vertices of an octahedron lie in no common facet. Among prisms, planar antipodality in the lateral faces forces an affine prism.
+Bezdek and Kiss~\cite[Proposition~4.2 and the discussion after
+Conjecture~4.3]{BK} give the lower bound from weakly neighbourly antipodal sets and discuss its
+cardinality limit. These results concern the hull $Q$; we found no statement that
+the ambient body $K$ equals $Q$ in the sources we consulted, and that statement is the new part of
+Theorem~\ref{thm:P}. Trelford's thesis~\cite{Tr}, in its conclusion, raises the broader question of
+which bodies require six X-ray lines. We use the planar fact of Danzer and Gr\"unbaum~\cite{DG}: a set of pairwise
+antipodal points in the plane has at most $4$ points, and four such points are the vertices of a
+parallelogram.
+
+\begin{lemma}\label{lem:hull}
+Under the hypotheses of Theorem~\ref{thm:P}, $Q=\conv S$ is an affine triangular prism with vertex
+set $S$.
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Convex position.} Suppose $s=\sum\lambda_i s_i$ is a convex combination of other points of
+$S$, with $\lambda_1>0$. Take $n$ from Lemma~\ref{lem:0}(b) with $n\cdot s=\max_K n>\min_K n=n\cdot s_1$.
+Then $n\cdot s\le\max_K n$ with equality only if every $s_i$ with $\lambda_i>0$ attains the maximum,
+which $s_1$ does not.
+
+(ii) \emph{Restriction to a plane.} If $u,v\in S$ lie in a plane $E$ and $n$ is as in
+Lemma~\ref{lem:0}(b), then $n$ is not normal to $E$ (since $n\cdot u\ne n\cdot v$). Its orthogonal
+projection $n'$ to the direction space of $E$ shows that $u,v$ are antipodal in $K\cap E$, and in any
+convex set in $E$ containing them and contained in $K$. Hence $S$ is not planar (six points), and
+$Q$ is a $3$-polytope with vertex set $S$.
+
+(iii) \emph{Combinatorics.} By Lemma~\ref{lem:0}(a) each pair of $S$ lies in a supporting plane of
+$K$, which also supports $Q$; so each pair lies in a common facet of $Q$. Two facets meet in at most
+an edge, so a non-adjacent pair lies in exactly one facet and an adjacent pair in exactly two. With
+$e$ edges, $f=e-4$ facets and facet sizes $k_i$, this gives $\sum\binom{k_i}{2}=15+e$ and
+$\sum k_i=2e$, so $\sum k_i^2=30+4e$. For $9\le e\le 12$ the only solutions are
+$(3,3,4,4,4)$ at $e=9$ (the triangular prism) and $(3,3,3,3,3,5)$ at $e=10$ (the pentagonal pyramid).
+At $e=9$ the identification is as follows. The graph is cubic ($2e=18=3\cdot 6$). The two
+triangular facets are disjoint: a common vertex alone would have degree at least $4$, and if they
+shared an edge, the two remaining vertices would each lie in three quadrilaterals, hence in all three,
+so their common edge would lie in three facets. So the triangles partition the vertices, the remaining
+three edges match them, and the graph is that of the triangular prism, which as a $3$-connected
+planar graph has a unique embedding.
+
+(iv) The base of a pentagonal pyramid would carry five points pairwise antipodal in its plane, by
+(ii); this is impossible. In the prism type, each lateral quadrilateral carries four points pairwise
+antipodal in its plane, so it is a parallelogram. Hence the three lateral edges are parallel and
+equal, and $Q=T+[0,w]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:P}]
+By Lemma~\ref{lem:hull}, $Q=T+[0,w]$ with $T=abc$, and $a'=a+w$, $b'=b+w$, $c'=c+w$.
+
+\emph{Lateral planes.} The diagonal $\{a,b'\}$ of the parallelogram $abb'a'$ lies in no other proper
+face of $Q$. By Lemma~\ref{lem:0}(a) some supporting plane $H$ of $K$ contains $a$ and $b'$. Since
+$Q\subseteq K$, $H$ supports $Q$, and $H\cap Q$ is a face of $Q$ containing $a$ and $b'$. So
+$H=\aff(abb'a')$. The same holds for the diagonals $bc'$ and $ca'$. The three half-spaces give
+$K\subseteq T+\R w$.
+
+\emph{Base planes.} By Lemma~\ref{lem:0}(b), $a$ and $a+w$ are antipodal in $K$: there is $n$ with
+$n\cdot a=\min_K n$ and $n\cdot(a+w)=\max_K n$, and $n\cdot w>0$. For every $p\in T$ both $p$ and
+$p+w$ lie in $K$, so $n\cdot a\le n\cdot p$ and $n\cdot(p+w)\le n\cdot(a+w)$.
+Hence $n\cdot p=n\cdot a$ on $T$, and $K$ lies in the slab
+$\{n\cdot a\le n\cdot x\le n\cdot a+n\cdot w\}$ bounded by $\aff T$ and $\aff T+w$. Together with
+$K\subseteq T+\R w$ this gives $K\subseteq Q$. Since $Q\subseteq K$, $K=Q$.
+\end{proof}
+
+\begin{corollary}\label{cor:P}
+(a) No convex body in $\R^3$ has seven pairwise incompatible boundary points.
+(b) $\omega(K)=6$ iff $K$ is a triangular prism, and then $X(K)=6$.
+(c) For a $3$-polytope $P$, $\omega$ computed on $\bd P$ equals $\omega$ computed on the vertices.
+\end{corollary}
+
+\begin{proof}
+(a) Any six of the seven would make $K$ a prism with exactly those six vertices; applying this to a
+different six shows that the seventh point is also a vertex.
+(b) Every two vertices of $T+[0,w]$ lie in a common facet, and every two are antipodal: for $a,b$
+use the planes through $a$ and through $bc+\R w$ that are parallel to $bc+\R w$; for $a,b'$ the same
+planes; for $a,a'$ the two base planes. So $\omega=6$, and $X\le 6$ since a polytope with $n$
+vertices has $X\le n$ (Section~\ref{sec:red}).
+(c) Let $S\subseteq\bd P$ be pairwise incompatible, $|S|\ge 2$. Each $x\in S$ lies in the relative
+interior of a face $G_x$, and $N_x\subseteq N_v$ for every vertex $v$ of $G_x$. No $x$ lies in a
+facet interior, since a single normal ray cannot meet both $N_y$ and $-N_y$ for a pointed $N_y$. For
+$x\ne y$ the faces $G_x$ and $G_y$ are disjoint, since they lie in the two distinct parallel
+supporting planes of Lemma~\ref{lem:0}(b). Choosing a vertex of each $G_x$ is therefore injective,
+and by $N_x\subseteq N_v$ it keeps both conditions of Lemma~\ref{lem:0}.
+\end{proof}
+
+\section{Conjecture C}
+
+\begin{conjecture}[C]\label{conj:C}
+For every convex body $K\subset\R^3$: if $X(K)\ge 5$ then $X(K)=\omega(K)$.
+Equivalently, $X(K)\le\max(4,\omega(K))$.
+\end{conjecture}
+
+The threshold cannot be lowered to $4$: the right prism over a regular pentagon has $X=4$ and
+$\omega=3$. (A vertex $v$ is incompatible with the two vertices of its own pentagon not adjacent to
+it, and with the copy $v'$ of $v$ on the other pentagon and the two neighbours of $v'$. Two
+incompatible vertices of one pentagon have exactly one common incompatible vertex on the other, so
+the incompatibility graph has triangles but no $4$-clique. Four lines X-ray all ten vertices, and no
+three lines do.) We confirmed both
+values by an
+exact computation on the prism over the lattice pentagon $(0,0),(2,0),(3,2),(1,3),(-1,2)$, whose
+facet normals have the same chirotope as those of the regular pentagonal prism. The two prisms have
+the same $X$ and $\omega$: both are determined by the vertices (Section~\ref{sec:red} for $X$,
+Corollary~\ref{cor:P}(c) for $\omega$), and on the vertices by the type and the chirotope
+(Corollary~\ref{cor:chi} below, the positive-circuit consequence of Lemma~\ref{lem:sil}).
+
+\begin{proposition}\label{prop:CP}
+If $K$ satisfies Conjecture~\ref{conj:C}, then $X(K)\le 6$, and $X(K)=6$ only if $K$ is a
+triangular prism.
+\end{proposition}
+
+\begin{proof}
+$X\le\max(4,\omega)\le 6$ by Corollary~\ref{cor:P}(a). If $X=6$ then $\omega=6$, and $K$ is a prism
+by Theorem~\ref{thm:P}.
+\end{proof}
+
+So Conjecture~\ref{conj:C} implies the Bezdek--Zamfirescu conjecture in $\R^3$, together with
+uniqueness of the extremal body. It is stronger than that conjecture, and we do not claim it is
+easier.
+
+\section{Polytopes with at most seven vertices}
+
+\begin{theorem}\label{thm:n7}
+Every $3$-polytope with at most $7$ vertices satisfies Conjecture~\ref{conj:C}, and so has $X\le 6$,
+with equality only for triangular prisms. The case of $7$ vertices is computer-assisted.
+\end{theorem}
+
+\subsection{Reductions for polytopes}\label{sec:red}
+
+Let $P$ be a $3$-polytope with vertex set $V$, $|V|=n$, facets $F$ with outer normals $n_F$, and
+$T_v=\{u: n_F\cdot u\le 0 \text{ for } F\ni v\}$. If a line X-rays a vertex $v$, it X-rays every
+point in the relative interior of every face containing $v$, because fewer facet inequalities are
+tight there. So $X(P)$ is the least number of parts in a partition of $V$ into sets that are
+X-rayed by one line (\emph{jointly X-rayed} sets); in particular $X(P)\le n$. By
+Corollary~\ref{cor:P}(c), $\omega(P)$ may be computed on $V$.
+
+Let $G_c$ be the \emph{compatibility graph} on $V$. Then $\omega=\alpha(G_c)$, the independence
+number. Two vertices that are not cofacial are compatible: the open segment between them lies in
+$\inter P$. So $G_c$ contains the non-cofacial graph $NC$. Each edge of a matching of $G_c$ needs one
+line, so, with $\nu$ the matching number,
+\[
+X(P)\le n-\nu(G_c)\le n-\nu(NC)\qquad\text{(pair-cover bound)}.
+\]
+
+\emph{$n\le 6$.} If $n\le 4$ then $X\le 4$. If $n=5$ and $X=5$, then $G_c$ has no edge and $\omega=5$.
+The case $n=6$ is a case analysis by hand, given in full in Appendix~\ref{app:n6}.
+
+\subsection{Seven vertices: reduction to sign patterns}
+
+Fix a combinatorial type (which facets contain which vertices). The chirotope of the facet normals
+is $\chi(F,G,H)=\operatorname{sign}\det(n_F,n_G,n_H)$.
+
+\begin{lemma}[Silhouette]\label{lem:sil}
+A line $\R w$ X-rays a vertex $v$ iff the numbers $n_F\cdot w$, $F\ni v$, are all positive or all
+negative. A set $S\subseteq V$ is jointly X-rayed iff for some signs $\sigma\in\{\pm1\}^S$ the system
+$\sigma_v\, n_F\cdot w>0$ ($v\in S$, $F\ni v$) has a solution $w$.
+\end{lemma}
+
+\begin{proof}
+$v+\R w$ meets $\inter P$ iff $w$ or $-w$ lies in $\inter T_v=\{u: n_F\cdot u<0,\ F\ni v\}$.
+\end{proof}
+
+By Gordan's alternative the strict system fails iff the signed set
+$\Sigma(S,\sigma)=\{\sigma_v n_F\}$ has a nonzero nonnegative linear dependence, and then (by
+conformal decomposition) a positive circuit. In rank $3$ a positive circuit has $2$, $3$ or $4$
+elements, and each kind is detected by $\chi$:
+four vectors $a,b,c,d$ when the signs $\chi(bcd),-\chi(acd),\chi(abd),-\chi(abc)$ are equal and
+nonzero (Cramer's rule); three vectors $a,b,c$ when $\chi(abc)=0$ and, for some normal $e$ off their
+plane, the signs $\chi(bce),-\chi(ace),\chi(abe)$ are equal and nonzero; two vectors when two
+normals are antiparallel with equal signs, or one facet occurs with both signs.
+\begin{corollary}\label{cor:chi}
+Whether a vertex set of $P$ is jointly X-rayed, and hence $X(P)$ and the compatibility graph of the
+vertices, depends only on the type and $\chi$.
+\end{corollary}
+
+\emph{The model.} For a type and a candidate compatibility graph $G_c\supseteq NC$, the variables are
+the values of $\chi$ on triples of facets. The constraints are conditions that every real polytope
+of that type satisfies:
+(1) the three-term Grassmann--Pl\"ucker relations;
+(2) vertex cones: the facets at $v$, in cyclic order, are the extreme rays of the pointed cone
+  $N_v$, so every cyclically ordered triple has the same nonzero sign; this common sign is left free
+  (in encoding~A it is a separate variable at each vertex), which allows both mirror images and only
+  weakens the constraints;
+(3) edges: for an edge $uv$ with facets $F,G$, the other normals at $u$ and at $v$ lie strictly on
+  opposite sides of $\operatorname{span}(n_F,n_G)$;
+(4) antiparallel facets: $n_F,n_G$ are antiparallel iff $\chi(F,G,x)=0$ for all $x$, and then
+  $\chi(F,\cdot,\cdot)=-\chi(G,\cdot,\cdot)$;
+(5) the class: a cofacial pair $u,v$ is compatible iff $\Sigma(\{u,v\},(+,+))$ has no positive
+  circuit, and this is fixed by $G_c$ (only the pattern $(+,+)$ is needed: for a cofacial pair the
+  pattern $(+,-)$ contains $n_F$ and $-n_F$ for a common facet $F$, so it never has a solution);
+(6) the cover condition $X>k$ with $k=\max(4,\alpha(G_c))$: every partition of $V$ into at most
+  $k$ cliques of $G_c$ has a part of size at least $3$ that is not jointly X-rayed.
+
+\begin{proposition}\label{prop:red}
+If the model for $(\text{type},G_c)$ with the cover condition has no solution, then every
+$3$-polytope of that type with compatibility graph $G_c$ satisfies $X\le\max(4,\omega)$.
+\end{proposition}
+
+\begin{proof}
+The chirotope of the facet normals of such a polytope satisfies (1)--(5). Parts of size at most $2$
+of a clique partition are jointly X-rayed, so if $X>k$ it also satisfies (6).
+\end{proof}
+
+The model is a relaxation: every polytopal counterexample of the class gives a solution, but a
+solution need not come from a polytope. Constraints (1)--(5) are necessary conditions only; they do
+not certify that a sign pattern is a realisable chirotope, or that it is the normal fan of a
+polytope. This is harmless for a refutation, since dropping constraints only enlarges the solution
+set.
+
+\emph{Classes.} A class is a pair $(\text{type},G_c)$ with $NC\subseteq G_c$, up to automorphisms of
+the type. It is \emph{risky} if $n-\nu(G_c)>\max(4,\alpha(G_c))$; by the pair-cover bound only risky
+classes can violate C. No class with $\alpha(G_c)\ge 6$ is risky when $n=7$: if $\alpha=7$ then
+$X\le 7=\omega$, and if $\alpha=6$ then $G_c$ has an edge, so $X\le 6\le\alpha$.
+
+There are $34$ combinatorial types with $7$ vertices~\cite[Table~9]{BM}. The values of
+$\nu(NC)$ are $0,1,2,3$ for $1,4,18,11$ types. The $11$ types with $\nu(NC)=3$ have $X\le 4$ by the
+pair-cover bound. Each of the other $23$ types has risky classes (between $6$ and $2{,}003$), and
+there are $6{,}821$ risky classes in all.
+
+\subsection{Seven vertices: encodings and certificates}
+
+Each risky class was encoded as a CNF formula in two ways. \emph{Encoding A} implements the model
+directly; the circuit tests are two-way equivalences. \emph{Encoding B} was written separately. It
+asserts compatibility by an explicit witness sign vector composed from cocircuits, implies circuits
+in one direction only, and uses a universal form of the three-element test. Neither encoding uses
+symmetry breaking; the only reduction is that classes are taken up to automorphisms of the type.
+Both implement the same mathematical model, so they guard against coding errors, not
+against an error in the model.
+
+Every formula was solved by Glucose~4 with a DRUP proof log, and every proof was verified by a
+forward RUP checker that shares no code with any solver. \emph{Encoding A:} all $6{,}821$ classes are
+unsatisfiable with the cover condition, all proofs verified by checker~1; $5{,}462$ are refuted by
+unit propagation alone. \emph{Encoding B:} for $6{,}700$ classes the class-only formula (constraints
+(1)--(5), without the cover condition) is unsatisfiable; for the remaining $121$ the class-only
+formula is satisfiable, and the formula with the cover condition is unsatisfiable. All $6{,}821$ proofs were verified by checker~1 and by checker~2, which was written
+independently (occurrence lists instead of watched literals, its own parser). Checker~2 also
+re-verified $994$ encoding-A certificates ($194$ with archived formulas and $800$ regenerated and
+matched by SHA-256). So the certificates exclude every risky class with the cover condition imposed.
+The X-ray content of the result lies in the $121$ classes whose class-only formula is satisfiable. In
+them the Grassmann--Pl\"ucker relations carry the weight: with encoding~B and its
+Grassmann--Pl\"ucker clauses removed, only $20$ of the $121$ formulas with the cover condition are
+unsatisfiable.
+
+\emph{End-to-end verifier.} One verifier program, \texttt{r36\_verify.py}, imports no solver; it
+needs Python~3 and NumPy. Its inputs, all in the record, are the encoder source \texttt{r33\_cnf.py}
+(whose encoder definitions it loads and executes), the class list \texttt{r29\_n7.log}, the type
+census \texttt{r35\_types7.json}, the manifest \texttt{r34/MANIFEST.tsv} and the proofs. It is run
+as \texttt{python r36\_verify.py census 7} and \texttt{python r36\_verify.py n7}; for $n=8$ see
+Section~\ref{sec:data} and Theorem~\ref{thm:n8}. It (1) validates
+the supplied $34$-type census against~\cite[Table~9]{BM}: the types are pairwise non-isomorphic
+$3$-connected planar maps with the stated automorphisms, and there are $34$ of them; (2) recomputes the risky classes from scratch and puts them in bijection with
+the certificate list; (3) regenerates each formula with encoding A and compares its SHA-256 with the
+manifest; (4) replays its proof with its own RUP checker. Its test suite ($3{,}733$ cases, including
+misapplied, truncated and malformed proofs) passes, and the coverage step and the replays of $17$
+classes pass.
+The end-to-end verifier then replayed all $6{,}821$ classes: all pass, in $7{,}834$\,s in total
+(longest class $55.5$\,s).
+
+\emph{Controls.} Each control names the code it exercised. (a) For $4{,}246$ exact lattice polytopes
+with $5$--$8$ vertices, the model of the true class with the true chirotope, in a third
+implementation of the model (a CP-SAT model solved with Google OR-Tools CP-SAT~9.15), was
+satisfiable, and its joint X-ray and cover verdicts agreed with an exact geometric computation.
+(b) For $778$ adversarial polytopes (antiparallel facets, zero determinants, high degree,
+non-simplicial facets), two separate tests were run with the true chirotope fixed. In the CP-SAT
+model, the formula was satisfiable, the joint X-ray verdict for every set of $3$ and $4$ vertices
+agreed with the exact geometry, and the cover verdicts for $X>k$ ($k=X(P)-1$, $X(P)$,
+$\max(4,\alpha)$) agreed with it. In encoding~B, which was not tested set by set, the class-only
+formula was satisfiable, the formula with $X>X(P)-1$ was satisfiable and the formula with $X>X(P)$
+was unsatisfiable. $258$ of the $778$ have $7$ vertices, and for each of them the free model of its
+class with the condition $X>X(P)-1$ was satisfiable in both. (c) Encoding~A, the encoder that the verifier regenerates, was tested on
+$214$ real $7$-vertex lattice polytopes ($8$ with $X=3$, $42$ with $X=4$, $164$ with $X=5$), with
+$X$ and $\omega$ computed exactly: with the true chirotope fixed, the formula of the class was
+satisfiable with $X>X(P)-1$ and unsatisfiable with $X>X(P)$ and with $X>\max(4,\omega)$, in all
+$214$ cases. Of these, $198$ have $\nu(G_c)\le 2$, and $34$ lie in risky classes ($13$ distinct
+classes, each found among the $6{,}821$ certificate classes). Coverage of risky classes by real bodies
+is still thin: only $92$ of the $1{,}866$ seven-vertex bodies in (a) and $5$ of the $258$ in (b) have
+$\nu(G_c)\le 2$, and only one body in (b) lies in a risky class, so the real bodies in (b) and (c)
+reach $13$ of the $6{,}821$ risky classes.
+
+\emph{Trust base:} Proposition~\ref{prop:red} and the lemmas before it, the type list, the encoders,
+the RUP checkers and the Python runtime; no SAT solver. This proves Theorem~\ref{thm:n7}. \qed
+
+\begin{theorem}\label{thm:n8}
+Every $3$-polytope with at most $8$ vertices satisfies Conjecture~\ref{conj:C}, and so has $X\le 6$,
+with equality only for triangular prisms. The case of $8$ vertices is computer-assisted.
+\end{theorem}
+
+\begin{proof}
+The case of at most $7$ vertices is Theorem~\ref{thm:n7}. For $8$ vertices there are $257$ types~\cite[Table~9]{BM}, with $\nu(NC)=0,1,2,3,4$ for
+$1,3,38,145,70$ types. The $70$ types with $\nu(NC)=4$ are settled by the pair-cover bound. The other
+$187$ types hold $14{,}076{,}977$ risky classes up to automorphism (one type has none). For
+$18{,}872$ of them the class-only formula (constraints (1)--(5)) is satisfiable, and $18{,}870$ of these are
+unsatisfiable with the cover condition. The two exceptions, in one type, are sign patterns that are
+not polytopes: here the missing polytopality constraint matters. For each of the two classes, the
+generator's SAT enumeration found $30$ sign vectors (both orientations). The verifier proves that this
+list is exhaustive: the class-only formula with the $30$ vectors blocked has a DRUP refutation, which
+it replays, so every counterexample sign vector is among the $30$. It also checks the one-hot layout
+of the sign variables, the four vertex--facet incidences used, the polynomial identity below
+coefficient by coefficient, and the sign test on each listed vector. The four incidences give an exact
+polynomial identity in the $3\times3$ minors. Once the two equality rows vanish, the identity reads
+$y_2u_1+y_3u_2=0$ with $u_1,u_2<0$. The checked signs give $y_2y_3\ge0$ with $y_2,y_3$ not both $0$,
+so $y_2u_1+y_3u_2\ne0$: the incidence conditions cannot hold together for any of the $30$ vectors,
+and neither class is realised by a polytope. As a completeness control, a search
+over real $8$-vertex polytopes found $1{,}674$ bodies, $1{,}225$ of them in risky classes; all $1{,}225$
+have their class among the $18{,}872$ enumerated ones, and they cover $267$ distinct risky
+(type, class) pairs.
+The certificate run for $n=8$ produced $187$ enumeration proofs and $178$ cover proofs (that the
+remaining class-only satisfiable classes of a type are unsatisfiable with the cover condition), plus
+$2$ for the two exceptional classes: $367$ files, $385{,}351{,}384$ bytes compressed. The same
+verifier has two parts. The coverage check (\texttt{n8cov}) validates the census and checks that each
+open type has one enumeration entry, and that its blocked classes are exactly the disjoint union of
+the classes of its cover proofs and its T107 exceptions; it also checks that each class is valid,
+risky and in canonical form. It does not replay proofs. The $187$ enumeration replays then prove that
+every risky graph outside those blocked orbits fails the class-only formula, and the $178$ cover
+replays exclude counterexamples in the $18{,}870$ listed classes. The verifier checks the T107
+argument above exactly and replays all $365$ proofs ($2{,}499{,}081$ lemmas; $90{,}795$\,s and longest
+item $4{,}757$\,s, the first a sum of per-item elapsed times); all pass. As a negative control, the
+Farkas sign test was applied to $27{,}597$ exact integer $8$-vertex polytopes of the exceptional
+type, in $55{,}194$ labellings ($19{,}599$ distinct chirotopes): the four incidence conditions hold
+on each body, the identity holds exactly, and the test rejected none of the sampled T107 instances.
+None of the sampled sign vectors is among the $60$ blocked ones. The script does not compute $G_c$.
+The proof of the theorem does not rest on this control.
+So, with the same trust base as Theorem~\ref{thm:n7} plus the exact Farkas computation,
+Conjecture~\ref{conj:C} holds for every $3$-polytope with at most $8$ vertices. \qed
+\end{proof}
+
+\section{Data and code availability}\label{sec:data}
+
+The end-to-end verifier and its tests, the type census, both encoders, both RUP checkers, the
+class manifests with SHA-256 hashes of every formula, all DRUP proofs and the control scripts are
+deposited in the public Zenodo record that accompanies this note, doi:10.5281/zenodo.24890823. Formulas
+are not stored; the verifier regenerates them deterministically and confirms their hashes. The $n=7$
+proofs selected for the deposit ($6{,}821$ for encoding~A and $6{,}821$ for encoding~B, $13{,}642$ files) total
+$8{,}977{,}426$ bytes (about $9.0$\,MB, gzip). The $n=8$ inputs are the type census
+\texttt{r35\_types8.json}, the manifest \texttt{r36/MANIFEST8.tsv}, the $365$ proof files listed in it
+(\texttt{r36/proof/enum\_T*.drup.gz} and \texttt{r36/proof/x5type\_T*.drup.gz}), the certificate
+\texttt{r36\_t107\_cert.json} and its two proof files \texttt{r36/proof/t107\_A.drup.gz} and
+\texttt{r36/proof/t107\_B.drup.gz}; with them, \texttt{python r36\_verify.py n8cov} runs the coverage
+check and the T107 certificate check, and \texttt{python r36\_verify.py n8} replays all proofs.
+Together the $n=8$ proofs are $367$ files and $385{,}351{,}384$ bytes. A README in the record lists the
+files and their roles.
+
+\section*{Credit and AI use}
+Lemma~\ref{lem:hull} restates consequences of the work of Sch\"urmann and Swanepoel~\cite{SS} and of
+Danzer and Gr\"unbaum~\cite{DG}; the type counts are those of Brinkmann and McKay~\cite{BM}.
+This work was done largely by AI models. Anthropic's Claude found the arguments, wrote and ran the
+verification code, and drafted all of the text of this note. Two further models, Anthropic's Claude
+Fable and OpenAI's Codex, acted as independent referees of the proofs, the certificates and the text;
+their corrections were applied. The author directed the project and is responsible for its content.
+
+\appendix
+\section{Polytopes with six vertices}\label{app:n6}
+
+Let $P$ have $6$ vertices and $X(P)\ge 5$. By the pair-cover bound $\nu(G_c)\le 1$, so $G_c$ is
+empty, a star, or a triangle. If $G_c$ is empty, $\omega=6\ge X$. If $G_c$ is a star with centre $s$,
+the five other vertices are pairwise incompatible and $X\le 6-1$, so $X=\omega=5$. Otherwise $G_c$ is
+a triangle $abc$ and $d,e,f$ are isolated in $G_c$ (\emph{case T}); then $\omega=4$, and if
+$\{a,b,c\}$ is jointly X-rayed then $X\le 4$. We show that case T either cannot occur or has
+$\{a,b,c\}$ jointly X-rayed. By Lemma~\ref{lem:0}(a), each isolated vertex is cofacial with all five
+others.
+
+\begin{lemma}[In-face antipodality]\label{lem:inface}
+Two incompatible vertices $u,v$ of a facet $F$ are antipodal in the polygon $F$
+(Lemma~\ref{lem:hull}(ii)). Let $\beta_w$ be the exterior angle of $F$ at $w$, so
+$\sum_w\beta_w=2\pi$. Adjacent vertices $u,v$ of $F$ are antipodal in $F$ iff $\beta_u+\beta_v\ge\pi$.
+Hence: (a) in a pentagonal facet no two vertices are each antipodal in $F$ to all four others;
+(b) in a quadrilateral facet $pqrs$, if the opposite sides $pq$ and $rs$ are antipodal pairs in $F$
+then $qr\parallel sp$, and if all four sides are, $F$ is a parallelogram. (Below, (b) is applied to
+three consecutive incompatible sides; only the first and the last are used.)
+\end{lemma}
+
+\begin{proof}
+The normal cones of $F$ at $u$ and $v$ (in the plane of $F$) are arcs of lengths $\beta_u,\beta_v$
+sharing the outer normal of the edge $uv$, and $N_u$ meets $-N_v$ iff $\beta_u+\beta_v\ge\pi$.
+(a) Two such vertices $u,v$ have neighbours $u'\ne v$ and $v'\ne u$ with $u'\ne v'$; then
+$\beta_u+\beta_{u'}\ge\pi$ and $\beta_v+\beta_{v'}\ge\pi$ leave the fifth exterior angle $\le 0$.
+(b) $\beta_p+\beta_q\ge\pi$, $\beta_r+\beta_s\ge\pi$ and $\sum\beta=2\pi$ give $\beta_p+\beta_q=\pi$,
+so the sides $sp$ and $qr$ are antiparallel.
+\end{proof}
+
+\begin{lemma}[Cone lemma]\label{lem:cone}
+Let $p\notin P$ and let $A$ be a set of vertices such that every facet $F=\{n_F\cdot x=b_F\}$ at every
+$a\in A$ has $n_F\cdot p>b_F$ or $p\in\aff F$. Then for $x_0\in\inter P$ the direction $x_0-p$
+X-rays every $a\in A$.
+\end{lemma}
+
+\begin{proof}
+$n_F\cdot(x_0-p)<b_F-n_F\cdot p\le 0$ for every facet $F\ni a$, so $x_0-p\in\inter T_a$.
+\end{proof}
+
+\emph{Types.} By~\cite[Table~9]{BM} there are exactly seven combinatorial types with six vertices,
+so they are the following seven, which are pairwise non-isomorphic: (i) two simplicial types;
+(ii) the pentagonal pyramid; (iii) the triangular prism, facets $123$, $456$, $1254$, $2365$, $3146$;
+(iv) facets $1234$, $1256$, $235$, $146$, $345$, $456$; (v) facets $123$, $456$, $125$, $145$, $236$,
+$256$, $1463$ (vertices $1,\dots,6$ have degrees $4,4,3,3,4,4$); (vi) facets $B=xycb$, $axy$, $aqx$, $ayq$, $qyc$, $qcb$, $qbx$
+($a$ has degree $3$). Quadrilaterals are written in cyclic order.
+
+\emph{(i)} Cofacial means adjacent, so $d,e,f$ have degree $5$. The degree sum is $24$, so $a,b,c$
+have degree $3$ and are adjacent exactly to $d,e,f$: the edge graph contains $K_{3,3}$, which is not
+planar.
+
+\emph{(ii)} An isolated base vertex is incompatible with the four other base vertices, hence antipodal
+to them in the base (Lemma~\ref{lem:inface}); by Lemma~\ref{lem:inface}(a) there is at most one.
+So at most two vertices are isolated.
+
+\emph{(v)} The non-cofacial pairs are $\{2,4\}$ and $\{3,5\}$; only $1$ and $6$ are cofacial with all
+others, so at most two vertices are isolated.
+
+\emph{(iv)} The only non-cofacial pair is $\{3,6\}$, so $\{d,e,f\}\subset\{1,2,4,5\}$. The
+automorphism $(1\,2)(3\,6)(4\,5)$ leaves two cases. If $\{d,e,f\}=\{1,2,4\}$, all sides of $1234$ are
+incompatible pairs, so it is a parallelogram and $34\parallel 12$; the sides $61,12,25$ of $1256$
+give $12\parallel 56$ (Lemma~\ref{lem:inface}). Then $3,4,5,6$ are coplanar and the facets $345$ and
+$456$ coincide, a contradiction. If $\{d,e,f\}=\{1,4,5\}$, the sides $34,41,12$ of $1234$ give
+$41\parallel 23$, and all sides of $1256$ are incompatible, so $25\parallel 16$. Then the planes of
+the facets $235$ and $146$ are distinct and parallel, so $2$ and $6$ are antipodal; they are cofacial
+in $1256$, hence incompatible, but $2,6\in\{a,b,c\}$.
+
+\emph{(iii)} Every pair of vertices is cofacial. Suppose $\{d,e,f\}$ is not a facet; up to symmetry it
+is $\{1,2,4\}$, $\{1,2,5\}$ or $\{1,2,6\}$. In each case Lemma~\ref{lem:inface}(b), applied to the
+incompatible sides of the lateral quadrilaterals, makes all three lateral edges parallel. For
+$\{1,2,4\}$: $1254$ is a parallelogram, and the sides $31,14,46$ of $3146$ give $14\parallel 63$. For
+$\{1,2,5\}$: $1254$ is a parallelogram, and the sides $65,52,23$ of $2365$ give $52\parallel 36$. For
+$\{1,2,6\}$: $2365$ and $3146$ are parallelograms. If the lateral edges are parallel to $w$, projection along $w$ maps $P$
+onto a triangle whose vertices are the images of the lateral edges; a functional maximal at one
+vertex of the triangle and minimal at another, composed with the projection, shows that any two
+vertices on different lateral edges are antipodal, hence incompatible. Two of $a,b,c$ lie on
+different lateral edges, a contradiction. So $\{d,e,f\}$ is a facet, say $456$, and the lateral edges
+are not all parallel. The three lateral lines meet at one point $p$. Indeed, any two of them lie in
+the plane of a lateral quadrilateral. No two are parallel: if $14\parallel 25$, the line $36$, which is
+not parallel to them, meets $14$ (in the plane of $3146$) and $25$ (in the plane of $2365$), and both
+points lie on the plane of $1254$, which $36$ meets at most once; so $14$ and $25$ would meet. So the
+lines meet pairwise, and the three meeting points coincide, since otherwise they would span a plane
+containing all three lines, and $P$ would be planar. In the quadrilateral $1254$ the lines $14$ and $25$ meet beyond the side $12$ or beyond
+the side $45$; say $p=v+s_v(v-v')$ with $s_v>0$ for each lateral edge $vv'$, $v$ in the near
+triangle (this is consistent around the three quadrilaterals). Put $p=0$; then the near vertices
+$v_1,v_2,v_3$ are linearly independent and the far ones are $\mu_iv_i$ with $\mu_i>1$. The linear
+functional with $v_1\mapsto 1$, $v_2,v_3\mapsto 0$ is maximal on $P$ only at $\mu_1v_1$ and minimal at
+$\mu_2v_2$ and $\mu_3v_3$, so the far vertices are pairwise antipodal, hence incompatible. So the far
+triangle is $\{d,e,f\}$ and the near triangle is $\{a,b,c\}$. Writing $x=\sum_i t_iv_i$, the plane of
+the near facet is $\sum_i t_i=1$, the far vertices have $\sum_i t_i=\mu_i>1$, and $p=0$ has
+$\sum_i t_i=0$; so $p$ lies strictly beyond the near facet. It also lies in the plane of every lateral
+facet, so Lemma~\ref{lem:cone} gives one direction that
+X-rays $a,b,c$.
+
+\emph{(vi)} The non-cofacial pairs are $\{a,b\}$ and $\{a,c\}$, so $\{d,e,f\}=\{q,x,y\}$ and the
+compatible triangle is $\{a,b,c\}$. The sides $bx$, $xy$, $yc$ of $B$ are incompatible pairs, so
+$xy\parallel bc$ by Lemma~\ref{lem:inface}(b). There are three cases.
+
+\emph{$|xy|<|bc|$.} The lines $bx$ and $cy$ meet at $r=x+t(x-b)=y+t(y-c)$ with $t>0$. The facets at
+$x$ are $B$ and $qbx$, which contain $r$, and $axy$, $aqx$, which do not contain $b$, so $b$ lies
+strictly beneath them and $r$ strictly beyond them. The same holds at $y$ with $c$. By
+Lemma~\ref{lem:cone}, $x$ and $y$ are compatible, a contradiction.
+
+\emph{$|xy|=|bc|$.} Let $w=b-x=c-y$ and project along $w$. The facets $B$, $qbx$, $qyc$ contain the
+direction $w$, so they project onto the sides $\bar x\bar y$, $\bar q\bar x$, $\bar q\bar y$ of a
+triangle, whose supporting lines bound the image; so the image is the triangle $\bar x\bar y\bar q$.
+An affine function on the plane with maximum at $\bar x$ and minimum at $\bar y$ over the triangle,
+composed with the projection, is maximal at $b$ and minimal at $c$. So $b$ and $c$ are antipodal;
+they are cofacial in $B$, hence incompatible, a contradiction.
+
+\emph{$|xy|>|bc|$.} Write each point $z$ in barycentric coordinates $(\alpha,\beta,\gamma,\delta)$ with
+respect to $a,q,x,y$. The vertex $a$ is simple with neighbours $x,y,q$, so
+$b=a+\lambda_1(x-a)+\lambda_2(y-a)+\lambda_3(q-a)$ with $\lambda_i\ge 0$ and $\sum\lambda_i>1$ (else
+$b\in\conv(a,x,y,q)$); thus $\alpha(b)<0$, and $\beta,\gamma,\delta>0$ at $b$ because $b$ is not on
+the facets $axy$, $ayq$, $aqx$. The same holds for $c$.
+
+\emph{Step 1: $\beta(b)=\beta(c)=1$.} The pair $x,b$ is incompatible, so it is antipodal in $B$
+(Lemma~\ref{lem:inface}), via the projection to the plane of $B$ of the witness $n$ of
+Lemma~\ref{lem:0}(b). The interior angles of the trapezoid $B$ at $x$ and $b$ sum to $\pi$, so the
+normal arc of $B$ at $x$ and the negative of its normal arc at $b$ meet only in the outer normal of
+$xy$; hence $n$ is constant on $xy$ and on $bc$. Normalise it to an affine $f$ with
+$f(P)\subseteq[0,1]$, $f(x)=f(y)=0$, $f(b)=f(c)=1$. Then $1=f(b)=\alpha f(a)+\beta f(q)\le\beta$, since
+$\alpha<0\le f(a)$ and $f(q)\le 1$. So $\beta(b)\ge 1$, and likewise $\beta(c)\ge 1$ from the pair $y,c$.
+Next, $a$ and $q$ are incompatible, hence antipodal: there is an affine $g$ with
+$g(P)\subseteq[0,1]$, $g(a)=1$, $g(q)=0$. Then $0\le g(b)=\alpha+\gamma g(x)+\delta g(y)\le
+\alpha+\gamma+\delta=1-\beta$, so $\beta(b)\le 1$, and likewise $\beta(c)\le 1$. Hence $q,b,c$ lie in
+the plane $\{\beta=1\}$, which is parallel to $\{\beta=0\}=\aff(axy)$.
+
+\emph{Step 2: normal form.} So $P$ is the convex hull of the triangles $axy$ and $qbc$ in two parallel
+planes. Writing $\bar p$ for the horizontal part of a point, an affine map preserving horizontal
+planes takes them to $z=1$ and $z=0$ with $\bar x=(0,0)$, $\bar y=(1,0)$, $\bar a=(0,1)$, and $\bar c=\bar b+(\lambda,0)$,
+$\bar q=\bar b+(s,k)$, where $0<\lambda<1$ because $c-b$ is a positive multiple of $y-x$ and
+$|bc|<|xy|$. Moreover $k>0$, since $a$ and $q$ lie on the same side of the facet $B$. Put $\sigma=-s$
+and $\mu=\lambda+\sigma$. For a horizontal $m$, a lateral facet with outer normal $(m,\zeta)$ is
+$\conv(F_T(m)\times\{1\}\cup F_{B_0}(m)\times\{0\})$, where $T=axy$, $B_0=qbc$ and $F$ denotes the face
+maximising $m$. The facet $qbx$ needs the outer normal $(-k,s)$ of the edge $qb$ of $B_0$ in
+$\inter N_T(x)=\inter\cone((-1,0),(0,-1))$, so $s<0$. The facet $qyc$ needs the outer normal
+$(k,\lambda-s)$ of $cq$ in $\inter N_T(y)=\inter\cone((0,-1),(1,1))$, so $\mu<k$.
+
+\emph{Step 3: $\mu\le 1$.} The vertices $y,a$ are cofacial and incompatible, hence antipodal, say with
+a normal $(m,\zeta)$ maximal at $y$ and minimal at $a$. Comparing the two planes, $y\in\arg\max_Tm$,
+$a\in\arg\min_Tm$, $m\ne 0$, and the width satisfies $w_T(m)\ge w_{B_0}(m)$. The first two give
+$m_1\ge 0\ge m_2$; normalise $m=(1-t,-t)$ with $t\in[0,1]$. Then $w_T(m)=1$ and
+$w_{B_0}(m)\ge|m\cdot(\bar q-\bar c)|=\mu(1-t)+kt$. So $\min(\mu,k)\le 1$, and $\mu\le 1$ as $\mu<k$.
+
+\emph{Step 4: a direction.} Take $d=(v,-1)$ and project along $d$ onto $z=0$; then translate by $-v$.
+Top points go to $\bar p$, and with $w:=\bar q-v$ the bottom points go to $w$,
+$b^*=w+(\bar b-\bar q)$ and $c^*=w+(\bar c-\bar q)$. Projection maps $\inter P$ onto the interior of
+the image, so if $\bar a$, $b^*$, $c^*$ lie in the interior of $\Delta=\conv(w,\bar x,\bar y)$, the
+image is $\Delta$ and $d$ X-rays $a$, $b$ and $c$. Write $w=(-e,h)$, so $b^*=(\sigma-e,h-k)$ and
+$c^*=(\mu-e,h-k)$; a point $p$ is in $\inter\Delta$ iff $p_2>0$, $\operatorname{cross}(w,p)<0$ and
+$\operatorname{cross}(w-\bar y,p-\bar y)>0$. Choose $0<e<\sigma/\lambda$ and
+\[
+\max(k,\;1+e,\;ke/\sigma)<h<k(1+e)/\mu .
+\]
+The interval is nonempty: $k<k(1+e)/\mu$ as $\mu\le 1$; $1+e<k(1+e)/\mu$ as $\mu<k$; and
+$ke/\sigma<k(1+e)/\mu$ iff $e\lambda<\sigma$. Now $\bar a=(0,1)$ gives $-e<0$ and $h-1-e>0$;
+$b^*$ has height $h-k>0$, $\operatorname{cross}(w,b^*)=ek-h\sigma<0$ and
+$\operatorname{cross}(w-\bar y,b^*-\bar y)=k(1+e)-h\sigma>0$ (as $\sigma<\mu$); $c^*$ has height
+$h-k>0$, $ek-h\mu<0$ (as $\sigma<\mu$) and $k(1+e)-h\mu>0$. So $a$, $b$, $c$ are jointly X-rayed.
+
+In every type, case T either does not occur or has $X\le 4$. This proves Theorem~\ref{thm:n7} for
+$n\le 6$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{BK} K. Bezdek and Gy. Kiss, On the X-ray number of almost smooth convex bodies and of
+  convex bodies of constant width, Canad. Math. Bull. 52 (2009), no.~3, 342--348,
+  doi:10.4153/CMB-2009-037-0; arXiv:0903.4830.
+\bibitem{BM} G. Brinkmann and B. D. McKay, Fast generation of planar graphs (expanded version),
+  \url{https://users.cecs.anu.edu.au/~bdm/papers/plantri-full.pdf}, Table~9.
+\bibitem{DG} L. Danzer and B. Gr\"unbaum, \"Uber zwei Probleme bez\"uglich konvexer K\"orper von
+  P.~Erd\"os und von V.~L.~Klee, Math. Z. 79 (1962), 95--99, doi:10.1007/BF01193107.
+\bibitem{SS} A. Sch\"urmann and K. J. Swanepoel, Three-dimensional antipodal and norm-equilateral
+  sets, Pacific J. Math. 228 (2006), no.~2, 349--370, doi:10.2140/pjm.2006.228.349;
+  arXiv:math/0506240.
+\bibitem{Tr} R. Trelford, Separation in and X-raying of convex bodies, PhD thesis, University of
+  Calgary, 2014, doi:10.11575/PRISM/27756;
+  \url{https://www.academia.edu/125898757/Separation_in_and_X_Raying_of_Convex_Bodies}.
+\end{thebibliography}
+
+\end{document}
