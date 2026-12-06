@@ -52,9 +52,9 @@ Every packing of congruent regular heptagons in the plane has density at most th
 ### No two-intersection set of type (2,5) in PG(3,9)
 No set of points of PG(3,9) meets every line in exactly 2 or exactly 5 points (so no set of type (2,5) or (5,8) with respect to lines). Stated as the first open case by Gavrilyuk–Matkin (2018) and Ihringer (2025).
 
-- **Evidence:** SAT with cube splitting; every refutation has an LRAT proof checked by `cake_lpr`; full local regeneration; adversarial review by a second AI system. Not compared with Penttila–Royle's planar classification.
+- **Evidence:** SAT with cube splitting; every refutation has an LRAT proof checked by `cake_lpr`; full local regeneration; adversarially reviewed by OpenAI's GPT, run through Codex (no human referee yet). Not compared with Penttila–Royle's planar classification.
 - **Check:** `cd results/pg39-type25`, then the replay scripts in the README (about 11 min, one thread).
-- **Links:** [folder](results/pg39-type25) · [standalone repository](https://github.com/LeeMarshall1113/pg39-type25) · [DOI 10.5281/zenodo.24451165](https://doi.org/10.5281/zenodo.24451165)
+- **Links:** [folder](results/pg39-type25) · [standalone repository](https://github.com/LeeMarshall1113/pg39-type25) · [DOI 10.5281/zenodo.24451165](https://doi.org/10.5281/zenodo.24451165) · [certificates DOI 10.5281/zenodo.24259948](https://doi.org/10.5281/zenodo.24259948)
 
 ### The Agaev–Chebotarev polygon conjecture, n = 4
 Λ₄ = S₄. Together with n ≤ 3 (2005) and Chebotarev's disproof for n ≥ 5 (2026), this settles the conjecture. An earlier computer-assisted proof by D. Z. Liu is credited in the folder.

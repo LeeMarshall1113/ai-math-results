@@ -1,6 +1,6 @@
 # No set of type (2,5) with respect to lines in PG(3,9)
 
-**Status: computer-assisted proof, not peer reviewed. Reviewed adversarially by an AI referee. An independent human check is invited.**
+**Status: computer-assisted proof, not peer reviewed. Done largely by AI models: Anthropic's Claude designed the encodings, ran the solvers and produced and checked the proofs; OpenAI's GPT, run through Codex, reviewed it adversarially. Lee Marshall directed the project and is responsible for its content. An independent human check is invited.**
 
 ## Statement
 
