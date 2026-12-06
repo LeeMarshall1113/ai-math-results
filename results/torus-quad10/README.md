@@ -90,9 +90,13 @@ CADICAL=/path/cadical LRAT_CHECK="/path/cake_lpr" PY=python3 bash code/check_all
 * Regenerates the five CNFs (three 10-face, two 8-face) and compares their SHA-256 hashes with `certs/CHECKSUMS.sha256`.
 * Solves each CNF and checks the LRAT proofs.
 
-**Recorded run.** 2026-10-29, one thread, about 1.5 min, `certs/replay_2026-10-29.log`. All three LRATs gave
-`s VERIFIED UNSAT` from cake_lpr and passed a second LRAT checker. The two 8-face certificates were added
-later the same day and checked the same way (cake_lpr: `s VERIFIED UNSAT`; second checker: pass).
+**Recorded run.** 2026-12-06 UTC, `certs/replay_2026-12-06.log`. All five LRATs (three 10-face, two 8-face)
+gave `s VERIFIED UNSAT` from cake_lpr and exit 0 from a second LRAT checker; `ALL CHECKS PASSED`.
+`check_all.sh` now stops on any nonzero checker exit and unless cake_lpr prints `s VERIFIED` (cake_lpr can
+exit 0 on a failed check). Negative test: the same script on a copy with one literal flipped in
+`m10_core.lrat` fails at m10_core with exit 1 (`certs/negative_test_2026-12-06.log`). The earlier run
+(2026-10-29, `certs/replay_2026-10-29.log`) covered the three 10-face certificates; the 8-face ones were
+checked separately the same day.
 
 **Certificates.**
 

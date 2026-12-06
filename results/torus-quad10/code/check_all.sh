@@ -33,10 +33,17 @@ for n in $NAMES; do
   [ "$r" = "s UNSATISFIABLE" ] || { echo "FAIL: not UNSAT"; exit 1; }
 done
 [ -f ../certs/m10_indep.lrat ] || { echo "regenerating m10_indep.lrat (31 MB)"; $CADICAL -q --lrat=true --binary=false $W/m10_indep.cnf ../certs/m10_indep.lrat >/dev/null || true; }
+# Each checker must exit 0; LRAT_CHECK (cake_lpr) must also print "s VERIFIED". Any failure stops the replay.
+[ -n "${LRAT_CHECK:-}" ] || { echo "LRAT NOT CHECKED: set LRAT_CHECK (e.g. cake_lpr) for a full replay"; exit 2; }
 for n in $NAMES; do
-  for C in "${LRAT_CHECK:-}" "${LRAT_CHECK2:-}"; do
+  for C in "$LRAT_CHECK" "${LRAT_CHECK2:-}"; do
     [ -n "$C" ] || continue
-    echo "$n: $C -> $($C $W/$n.cnf ../certs/$n.lrat 2>&1 | tr -d '\000' | tail -1)"
+    rc=0; out=$(set -o pipefail; $C $W/$n.cnf ../certs/$n.lrat 2>&1 | tr -d '\000' | tail -1) || rc=$?
+    echo "$n: $C -> $out (exit $rc)"
+    [ $rc -eq 0 ] || { echo "FAIL: $n: checker exited $rc"; exit 1; }
+    if [ "$C" = "$LRAT_CHECK" ]; then
+      case "$out" in *"s VERIFIED"*) ;; *) echo "FAIL: $n: LRAT_CHECK did not print s VERIFIED"; exit 1;; esac
+    fi
   done
 done
-echo "ALL CHECKS DONE"
+echo "ALL CHECKS PASSED"

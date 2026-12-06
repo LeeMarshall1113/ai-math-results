@@ -12,3 +12,5 @@ authors:
 type: software
 repository-code: "https://github.com/LeeMarshall1113/ai-math-results"
 keywords: [combinatorics, computer-assisted proof, certificates, formal verification]
+version: "2026.12.05"
+date-released: "2026-12-05"
