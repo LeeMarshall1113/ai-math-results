@@ -1,140 +1,453 @@
-\documentclass[11pt]{article}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\title{No torus with ten convex quadrilateral faces}
+
+\title{No polyhedral torus with ten convex quadrilateral faces}
 \author{Lee Marshall}
 \date{29 October 2026}
+
 \begin{document}
-\maketitle
 
 \begin{abstract}
-No acoptic polyhedral torus in $\mathbb{R}^3$ has exactly $10$ strictly convex quadrilateral faces. This is the
-$F=10$ case of Gr\"unbaum--Szilassi Conjecture~3.2; with Seamons's $11$-face torus it settles which face counts
-occur. The proof reduces to the map $\{4,4\}_{(3,1)}$ and certifies, by an LRAT proof checked with the formally
-verified checker \texttt{cake\_lpr}, that it has no planar strictly convex realisation, even allowing
-self-intersections.
+We give a computer-assisted proof of the ten-face case of
+Gr\"unbaum and Szilassi's Conjecture~3.2 \cite{GS}. No acoptic
+polyhedral torus in $\mathbb R^3$ has exactly ten strictly convex
+quadrilateral faces. A vertex-star argument and a square-grid
+classification reduce the problem to the map $\{4,4\}_{(3,1)}$.
+Necessary determinant-sign conditions give Boolean formulas whose
+unsatisfiability is certified by LRAT proofs checked with
+\texttt{cake\_lpr}. The obstruction already holds for eight faces
+of the map, assuming planar, strictly convex faces and distinct
+planes across shared edges, even when faces may intersect.
 \end{abstract}
 
-\section{Introduction}
-Gr\"unbaum and Szilassi \cite{GS} asked which numbers $F$ of strictly convex quadrilateral faces an acoptic
-polyhedral torus can have (Conjecture~3.2). Seamons realised $F=11$ (2026), leaving $F=10$ as the remaining case.
-This note shows that $F=10$ is impossible. The certificates and checker are public.
+\maketitle
 
-\section{Statement}
-We use the definitions of Gr\"unbaum and Szilassi \cite[p.~21]{GS}.
-\begin{itemize}
-\item Faces are planar simple polygons with no collinear adjacent edges.
-\item The faces at a vertex form one circuit.
-\item Adjacent faces are not coplanar.
-\item The polyhedron is acoptic: every component of the intersection of two faces is a common vertex or a common
-  edge.
-\end{itemize}
+\section{Introduction}
+
+Gr\"unbaum and Szilassi \cite[Proposition~3.1]{GS} show that
+geometric, non-overarching quadrangulations of the torus with
+convex faces exist for $F=9$ and $F\geq 12$.
+Their Conjecture~3.2 excludes $F=10$ and $F=11$ for
+quadrangulations ``of the kind described in Proposition~3.1.''
+Under their conventions convex faces are strictly convex, and
+acoptic polyhedra with convex faces are non-overarching.
+Their Proposition~3.3 gives examples with overarching faces
+at $F=10$ and $F=11$. Seamons \cite{Sea} gives an explicit,
+unrefereed eleven-face witness that, if correct, refutes the
+eleven-face part of Conjecture~3.2.
+
+Gr\"unbaum \cite[Fig.~14]{Gru} listed $\{4,4\}_{(3,1)}$ among the
+maps whose acoptic realisability was unknown at the time. That
+question allows general simple polygonal faces, including
+nonconvex ones, and the obstruction proved here leaves it open.
+Gr\"unbaum also reports that Simutis's 1977 thesis ruled out
+a convex realisation of the nine-face Ljubi\'c torus, a different
+map. The thesis was not obtained for this work. Gr\"unbaum
+\cite[\S~5]{Gru} credits Schw\"orbel's thesis with the acoptic
+realisation theorem for flag-transitive toroidal maps, which allows
+nonconvex faces, and points to work by Schw\"orbel and Wills for
+two special cases. The map $\{4,4\}_{(3,1)}$ is chiral and lies
+outside the theorem's flag-transitive class. For background on
+equivelar torus maps, see Brehm and K\"uhnel \cite{BK}.
+
+\section{Statements}
+
+We use the geometric conventions of Gr\"unbaum and Szilassi
+\cite[pp.~21--22]{GS}. In a polyhedral torus, vertices are distinct
+points, edges are the segments determined by their endpoints, and
+each edge is incident with exactly two faces. The faces are planar
+simple polygons with no collinear adjacent edges. The incident
+faces at each vertex form one circuit, and faces sharing an edge
+have distinct planes. A polyhedral torus is \emph{acoptic} if each
+component of the intersection of two distinct faces is a common
+vertex or a common edge. Two convex faces have a convex
+intersection, so in the acoptic case their intersection is empty,
+one common vertex, or one common edge.
+
+The map $\{4,4\}_{(3,1)}$ has vertices labelled modulo ten and faces
+$Q_i=(i,i+1,i+8,i+7)$. Its graph is the circulant $C_{10}(1,3)$.
+For a chosen set of its faces, a realisation is an assignment of
+points in $\mathbb R^3$ to the ten labels such that the points of
+each chosen face form a planar, strictly convex quadrilateral in
+the listed cyclic order. The face is the convex hull of its four
+points. Chosen faces that share an edge in the map must lie in
+distinct planes. Distinct labels may coincide wherever the stated
+face conditions permit, and faces may intersect.
 
 \begin{theorem}\label{thm:main}
-No acoptic polyhedral torus in $\mathbb{R}^3$ has exactly ten faces that are all strictly convex quadrilaterals.
+No acoptic polyhedral torus in $\mathbb R^3$ has exactly ten faces
+that are all strictly convex quadrilaterals.
 \end{theorem}
 
-\begin{theorem}\label{thm:strong}
-Let $Q_i=(i,i+1,i+8,i+7)$, indices mod $10$, be the faces of the map $\{4,4\}_{(3,1)}$. The map has no
-realisation in $\mathbb{R}^3$ with planar, strictly convex faces and non-coplanar adjacent faces, even if faces
-may intersect.
+\begin{theorem}\label{thm:map}
+There is no realisation of the eight faces of $\{4,4\}_{(3,1)}$
+remaining after deletion of $Q_0$ and $Q_3$. All ten labels occur
+in the retained faces. The face and shared-edge conditions apply
+only to the retained faces. In particular, there is no realisation
+of the full ten-face map under these conditions.
 \end{theorem}
 
-\begin{corollary}
-Assume the eleven-face witness of \cite{Seamons} is correct, and assume \cite[Prop.~3.1]{GS}. Then an acoptic
-torus with $F$ strictly convex quadrilateral faces exists if and only if $F=9$ or $F\ge 11$.
+\begin{corollary}\label{thm:cond}
+Assume that the eleven-face witness of Seamons \cite{Sea} is
+correct. Then an acoptic polyhedral torus with $F$ strictly
+convex quadrilateral faces exists if and only if $F=9$ or
+$F\geq 11$.
 \end{corollary}
 
-\section{Reduction to one map}
+\section{The vertex star and the grid quotient}
+
 \begin{lemma}\label{lem:star}
-In a torus as in Theorem~\ref{thm:main}, $V=10$, $E=20$ and every vertex has degree $4$.
+At a vertex of degree $d$ in an acoptic polyhedral torus with
+strictly convex quadrilateral faces, the vertex, its $d$ neighbours,
+and the $d$ corners opposite it in its incident faces are
+$2d+1$ distinct vertices.
 \end{lemma}
-\begin{proof}[Proof outline]
-\begin{itemize}
-\item From $4F=2E$ and $V-E+F=0$ we get $E=20$ and $V=10$.
-\item Two convex faces have a convex intersection. Being acoptic, it is empty, a common vertex or a common edge.
-\item At a vertex $v$ of degree $d$, the points $v$, its $d$ neighbours and its $d$ opposite corners are pairwise
-  distinct. A coincidence would make some segment $vw$ a diagonal of one face lying in a second face, which the
-  previous point forbids.
-\item Hence $2d+1\le 10$, so $d\le 4$. The degree sum is $40=4V$, so every vertex has degree $4$.
-\end{itemize}
+
+\begin{proof}
+Let $v$ be the vertex. An edge at $v$ is determined by its other
+endpoint, so the $d$ edges give $d$ distinct neighbours. Each face
+in the circuit at $v$ has two edges at $v$, and each edge belongs
+to two faces. Thus there are $d$ incident faces. Each has an
+opposite corner different from $v$ because its boundary is simple.
+
+If a neighbour $w$ is also the corner opposite $v$ in a face $P$,
+then $vw$ is a diagonal of $P$. A face incident with the edge
+$vw$ is distinct from $P$, since $vw$ is not a boundary edge of
+$P$. Their intersection contains the relative interior of the
+diagonal, which lies in the interior of $P$. If two incident
+faces have the same opposite corner $w$, their intersection
+contains the relative interior of the diagonal $vw$ in both
+faces. Both cases contradict the allowed intersections of two
+convex faces.
 \end{proof}
 
-\begin{lemma}\label{lem:map}
-The face lattice is that of $\{4,4\}_{(3,1)}$.
-\end{lemma}
-\begin{proof}[Proof outline]
-\begin{itemize}
-\item A degree-$4$ quadrangulation of the torus is $\mathbb{Z}^2/L$ with $[\mathbb{Z}^2:L]=10$.
-\item By Lemma~\ref{lem:star}, $L\cap\{-2,\dots,2\}^2=\{0\}$.
-\item In Hermite normal form $L=\langle(a,0),(b,d)\rangle$ with $ad=10$, this leaves only
-  $L=\langle(10,0),(3,1)\rangle$ and its mirror image.
-\item Two independent exhaustive enumerations confirm this.
-\end{itemize}
+Let $V,E,F$ denote the numbers of vertices, edges, and faces.
+Counting face sides gives $4F=2E$, and the torus has Euler
+characteristic zero, so $V-E+F=0$. Thus $V=F$ and the average
+vertex degree is $2E/V=4$. A vertex of maximum degree $\Delta$
+has $\Delta\geq 4$, and Lemma~\ref{lem:star} gives
+$F=V\geq 2\Delta+1\geq 9$. When $F=10$, the same lemma bounds
+every degree by four. The average then forces every degree to be
+four.
+
+To classify the degree-four case, give each face the metric of a
+unit square and glue along the corresponding edges. The four right
+angles at each vertex sum to $2\pi$, so the resulting metric is
+flat everywhere. Compactness gives completeness, which passes to
+the lifted metric on the universal cover. By the flat case of
+the Killing--Hopf theorem, the complete simply connected cover
+is the Euclidean plane. Starting with one lifted square, the
+squares across its edges and then across successive edges give
+the standard square tiling. The deck transformations act by
+orientation-preserving isometries, since the torus is orientable.
+A nonidentity deck transformation has no fixed point, and every
+orientation-preserving plane isometry with nontrivial rotational
+part has a fixed point. Thus the deck group acts by translations
+preserving the tiling, with translation vectors in a lattice
+$L\subseteq\mathbb Z^2$. The quotient has ten vertex orbits, so
+$[\mathbb Z^2:L]=10$.
+
+In the cover, the centre, edge neighbours, and opposite corners
+of a vertex star form the nine points in $\{-1,0,1\}^2$ after
+translation. Lemma~\ref{lem:star} makes these points distinct
+modulo $L$. Every vector in $\{-2,-1,0,1,2\}^2$ is a difference
+of two points of the star. Consequently
+\[
+ L\cap\{-2,-1,0,1,2\}^2=\{(0,0)\}.
+\]
+
+Write $L=\langle(a,0),(b,d)\rangle$ in Hermite normal form, with
+$a,d>0$, $ad=10$, and $0\leq b<a$. For $a=1$ or $a=2$,
+the vector $(a,0)$ violates the restriction. For $a=5$, we have
+$d=2$, and some $(b-5t,2)$ with $t\in\mathbb Z$ has first
+coordinate between $-2$ and $2$. For $a=10$, we have $d=1$.
+The vectors $(b-10t,1)$ exclude $b=0,1,2,8,9$, and the vectors
+$(2b-10t,2)$ exclude $b=4,5,6$. For the two remaining values
+$b=3,7$, neither test gives a vector in the box, and the only
+vector in the box with second coordinate zero is zero.
+Reflection in the vertical axis interchanges the two lattices
+and induces an isomorphism of their unoriented quotient maps.
+
+For $b=3$, the labelling $(x,y)\mapsto x-3y\bmod 10$ has kernel
+$L$. Reading the vertices around a unit square gives
+$(i,i+1,i+8,i+7)$, so the quotient is $\{4,4\}_{(3,1)}$.
+As cross-checks, the lattice enumeration examines all 18
+index-ten lattices and gives one admissible class, while the
+labelled backtracking from a fixed star gives two mirror-image
+completions in one class.
+
+\section{Necessary determinant-sign conditions}
+
+For points labelled by $a,b,c,d$, write $[abcd]$ for the
+determinant whose rows are $(1,p_a),(1,p_b),(1,p_c),(1,p_d)$,
+where $p_a,\ldots,p_d\in\mathbb R^3$. Write
+$\chi(a,b,c,d)=\operatorname{sgn}[abcd]$, taking values in
+$\{-1,0,1\}$. A realisation gives the following conditions.
+
+\medskip
+\noindent\textbf{Grassmann--Pl\"ucker relations (GP).}
+For distinct labels $a,b,y_1,y_2,y_3,y_4$, the bracket identity is
+\begin{align*}
+ & [ab y_1y_2][ab y_3y_4]
+   -[ab y_1y_3][ab y_2y_4]\\
+ &\qquad {}+[ab y_1y_4][ab y_2y_3]=0.
+\end{align*}
+If the first two augmented rows are dependent, all six brackets
+vanish. Otherwise the identity follows from the $2\times2$ minor
+identity on the quotient by their span. The three signed products
+in the display either all have sign zero or include both a positive
+and a negative sign. This predicate includes zero products. Choosing
+an unordered pair $\{a,b\}$ and an unordered four-element set
+disjoint from it gives $\binom{10}{2}\binom{8}{4}=3150$ relations,
+each of which can generate multiple Boolean clauses.
+
+\medskip
+\noindent\textbf{Planarity (PL).}
+The four vertices of each chosen face are coplanar, so the
+bracket of its ordered corner list is zero.
+
+\medskip
+\noindent\textbf{Adjacency (AD).}
+For an ordered pair of chosen faces $(P,R)$ sharing $ab$,
+choose a vertex $c$ of $P$ off the edge and let $x,y$ be the
+two vertices of $R$ off the edge. Strict convexity puts $x$
+and $y$ in the same open half-plane of the plane of $R$ bounded
+by the line through $a,b$. The two face planes intersect in that
+line, so this open half-plane lies in one open half-space of
+the plane of $P$. The points $a,b,c$ span the plane of $P$.
+The sign of $[abc\,\cdot]$ gives the side of that plane, and hence
+\[
+ \chi(a,b,c,x)=\chi(a,b,c,y)\ne 0.
+\]
+There is an AD condition for each of the 40 ordered adjacent
+face pairs of the ten-face map. For the listed faces, $Q_i$
+shares exactly two labels with $Q_{i-3},Q_{i-1},Q_{i+1},Q_{i+3}$,
+and each such pair shares the corresponding edge.
+
+\section{CNFs and certificates}\label{sec:certs}
+
+The two encoders implement the same determinant-sign conditions.
+Both store signs on increasing quadruples and recover signs for
+other orders by permutation parity. The first generates the
+faces from the displayed formula for $Q_i$, and the second
+generates the same lists from the lattice coordinates.
+
+In \texttt{encode.py}, the flags $p_T,n_T,z_T$ represent
+positive, negative, and nonzero brackets on an increasing
+quadruple $T$. Four clauses require $p_T$ and $n_T$ to be
+mutually exclusive and enforce $z_T\leftrightarrow(p_T\lor n_T)$.
+For a product of two ordered brackets $A,B$, write
+$a_+,a_-,b_+,b_-$ for their positive and negative sign literals.
+Twelve clauses enforce the following definitions under the
+bracket consistency clauses.
+\begin{align*}
+ u_+ &\leftrightarrow
+ (a_+\land b_+)\lor(a_-\land b_-),\\
+ u_- &\leftrightarrow
+ (a_+\land b_-)\lor(a_-\land b_+).
+\end{align*}
+For the three products of a GP relation, swap the two flags
+of the middle product to account for its minus sign.
+Writing $t_{i,+},t_{i,-}$ for the resulting flags,
+the six GP clauses impose
+\[
+ t_{i,+}\ \Longrightarrow\ \bigvee_{j=1}^3 t_{j,-},
+ \qquad
+ t_{i,-}\ \Longrightarrow\ \bigvee_{j=1}^3 t_{j,+}
+ \quad (i=1,2,3).
+\]
+PL sets the face bracket's nonzero flag to false. For each
+ordered AD pair, two clauses set the nonzero flags of the two
+brackets to true, and two more require each sign of the first
+bracket to imply the same sign of the second. The edge endpoints
+are taken in face-list order, followed by the first vertex of
+the face off the edge.
+
+In \texttt{encode2.py}, $z_T$ represents nonzero and $s_T$
+represents positive when $z_T$ is true. A zero bracket requires
+only $\neg z_T$ and leaves $s_T$ free. For each GP relation,
+the encoder enumerates the $3^6$ patterns of its six bracket
+signs and forbids each pattern whose signed products have
+exactly one of the two nonzero signs present. Each forbidden
+pattern gives a clause by negating the conjunction expressing
+that pattern. PL forbids each nonzero sign of the face bracket.
+AD forbids each of the seven pairs of signs whose product is
+nonpositive, leaving only $(1,1)$ and $(-1,-1)$. In AD the
+triple is $(q,p,r)$, where $p,q$ are the edge endpoints in
+cyclic face order and $r$ is the next corner after $q$.
+
+These are all the clause families in the core formulas.
+Given a realisation, set the sign flags from its determinants
+and the auxiliary product flags from their products. The
+consistency and definition clauses then hold by construction,
+and GP, PL, and AD give the remaining clauses. The AD argument
+applies to either choice and ordering of the spanning triple.
+Thus a realisation would yield a satisfying assignment to each
+corresponding core formula.
+
+For the eight-face formulas, $Q_0$ and $Q_3$, which share the
+edge $\{0,1\}$, are deleted. Both encoders omit PL for those
+faces and omit every ordered AD pair involving either deleted
+face. They retain all GP relations on the ten labels.
+
+The five CNFs and their corresponding LRAT files share the
+basenames below. SHA-256 hashes for all ten files are listed
+in \path{certs/CHECKSUMS.sha256}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+Basename & CNF contents \\
+\hline
+\texttt{m10\_core}  & GP, PL, and AD from \texttt{encode.py} \\
+\texttt{m10\_full}  & Adds convexity, intersection patterns, \\
+                    & and mirror symmetry breaking \\
+\texttt{m10\_indep} & GP, PL, and AD from \texttt{encode2.py} \\
+\texttt{m8\_core}   & Eight-face CNF from \texttt{encode.py} \\
+\texttt{m8\_indep}  & Eight-face CNF from \texttt{encode2.py} \\
+\hline
+\end{tabular}
+\end{center}
+
+CaDiCaL was used as the SAT solver. The LRAT files certify
+unsatisfiability of their corresponding CNFs. The full replay of
+release \texttt{v2026.12.05}, recorded on 6 December 2026 UTC
+in \path{certs/replay_2026-12-06.log}, checked all five certificates.
+The CakeML-verified checker \texttt{cake\_lpr} printed
+\texttt{s VERIFIED UNSAT} and exited with status zero for each
+certificate. The second checker, \texttt{gate\_lrat\_check},
+printed clause counts and returned status zero for each.
+The replay ended with \texttt{ALL CHECKS PASSED} and exit status
+zero.
+
+To replay from the result directory with Bash, Python~3,
+CaDiCaL~1.9 or later, and \texttt{cake\_lpr}, run
+\begin{verbatim}
+CADICAL=/path/cadical LRAT_CHECK=/path/cake_lpr \
+  PY=python3 bash code/check_all.sh
+\end{verbatim}
+Set \texttt{LRAT\_CHECK2} to include the second checker.
+The script regenerates the five CNFs and compares their hashes
+with the manifest. For every certificate it requires a zero
+exit status from each configured checker and the text
+\texttt{s VERIFIED} in the final output line from
+\texttt{cake\_lpr}, after removing null bytes. In the negative
+test recorded in \path{certs/negative_test_2026-12-06.log},
+one literal sign was flipped in a copy of
+\path{certs/m10_core.lrat}. The checker reported failure and
+returned zero. The script detected the missing verdict and
+exited with status one at \texttt{m10\_core}.
+
+As sample checks, the exact geometric checker accepts the
+nine-face torus $\{4,4\}_{(3,0)}$, with coordinates taken from
+the control in Seamons's verifier, and Seamons's eleven-face
+witness. Their exact determinant signs satisfy the clauses
+generated on the corresponding witness maps. These are the
+CNFs \texttt{T9} and \texttt{T11} in the first encoder's tests
+and \texttt{e2\_T9\_known9face} and \texttt{e2\_T11\_seamons}
+in the second encoder's tests. The first encoder's test
+accounts for its mirror symmetry breaking when assigning the
+signs. Mutation tests reject corrupted examples and corrupted
+sign assignments.
+
+\begin{proof}[Proof of Theorem~\ref{thm:map}]
+A realisation of the retained faces would satisfy GP, PL, and
+AD and would therefore satisfy \texttt{m8\_core}. Its checked
+LRAT certificate gives a contradiction. The
+\texttt{m8\_indep} certificate gives the same contradiction
+using the second encoding. Any realisation of the full map
+would restrict to a realisation of the retained faces. The
+specified conditions also apply when faces intersect.
 \end{proof}
 
-\section{Sign conditions and the SAT certificate}
-Write $\chi(p_1,\dots,p_4)=\operatorname{sign}\det[1\;p_i]$. Every realisation satisfies the following.
-\begin{description}
-\item[(GP)] For all $a,b$ and all distinct $y_1,\dots,y_4$, the signs of
-  $[aby_1y_2][aby_3y_4]$, $-[aby_1y_3][aby_2y_4]$ and $[aby_1y_4][aby_2y_3]$ are all zero or contain both signs
-  (the three-term Pl\"ucker identity).
-\item[(PL)] $\chi(Q_i)=0$ for every face.
-\item[(AD)] If faces $F$ and $G$ share an edge $ab$, $c$ is another vertex of $F$, and $x,y$ are the vertices of
-  $G$ off $ab$, then $\chi(a,b,c,x)=\chi(a,b,c,y)\neq 0$. Reason: $G$ is strictly convex, and its plane meets
-  $\operatorname{plane}(F)$ exactly in the line $ab$.
-\end{description}
+The proof uses \texttt{m8\_core}, with \texttt{m8\_indep} as
+a separate check. The two ten-face core certificates give
+direct refutations for the full map. The \texttt{m10\_full}
+certificate is supplementary, and the proof requires only
+the core clause families.
 
-\begin{lemma}\label{lem:sat}
-GP, PL and AD for $\{4,4\}_{(3,1)}$ are jointly unsatisfiable.
-\end{lemma}
-\begin{itemize}
-\item The CNF has 420 sign variables and 133\,310 clauses.
-\item CaDiCaL proves it unsatisfiable. The LRAT proof (92\,KB) is accepted by the CakeML-verified checker
-  \texttt{cake\_lpr} and by a second checker.
-\item A separately written encoder (no auxiliary variables) gives a CNF that is also unsatisfiable, with a
-  verified LRAT proof.
-\item Both encoders are tested on genuine nine- and eleven-face tori: every clause holds for their exact
-  chirotopes.
-\item Already the 8 faces left after deleting $Q_0$ and $Q_3$ give an unsatisfiable CNF, with verified
-  LRAT proofs from both encoders. Inside it, a solver-reported group-minimal core uses 16 AD conditions
-  and 37 GP relations; its minimality is not certificate-checked.
-\end{itemize}
-Lemmas~\ref{lem:star}--\ref{lem:sat} prove Theorem~\ref{thm:main}. Lemma~\ref{lem:sat} does not use
-non-intersection, which gives Theorem~\ref{thm:strong}.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The counting and grid arguments identify the underlying
+unoriented map of any such torus with $\{4,4\}_{(3,1)}$.
+Transporting its vertex labels along a map isomorphism gives
+a realisation satisfying the hypotheses of
+Theorem~\ref{thm:map}, which rules it out.
+\end{proof}
 
-\section{Data and verification}
-Code, certificates and a one-command checker: \url{https://github.com/LeeMarshall1113/ai-math-results}, archived on Zenodo, doi:10.5281/zenodo.23748157 (all versions).
-\begin{itemize}
-\item The SHA-256 hash of the core CNF is
-  \texttt{9afbf70b30fd88a8\allowbreak c95839f163f25f1e\allowbreak e21c89f380faf986\allowbreak a1284b239938f4a2}.
-\item The check needs no human-readable proof of Lemma~\ref{lem:sat}. Such a proof is not available.
-\item Residual literature risk: Simutis's 1977 thesis was not obtained.
-\end{itemize}
+\begin{proof}[Proof of Corollary~\ref{thm:cond}]
+The maximum-degree star gives $F\geq 9$, and
+Theorem~\ref{thm:main} excludes $F=10$.
+Gr\"unbaum and Szilassi \cite[Proposition~3.1]{GS} supply
+the cases $F=9$ and $F\geq 12$. Their convention excluding
+collinear adjacent sides makes their convex quadrilaterals
+strictly convex. The assumed witness supplies $F=11$.
+\end{proof}
 
-\section{Discussion}
-The argument uses strict convexity of every face. Whether $\{4,4\}_{(3,1)}$ has an acoptic realisation with
-some non-convex quadrilateral faces is left open.
+\section{Scope of verification}
 
-\section*{AI use}
-This work was carried out with AI assistance (Claude, Anthropic), directed by the author. The computations were
-independently re-implemented and checked, and the result was attacked by adversarial AI referees whose reports are
-in the repository. It has not been peer reviewed. The author is responsible for all content.
+The star lemma and grid-quotient argument are hand proofs.
+Combinatorial enumerations cross-check the map reduction.
+The two separately implemented encoders use the same geometric
+derivation of GP, PL, and AD. They give the same UNSAT verdict
+on the target instances, and the LRAT checks certify
+unsatisfiability of the individual CNFs. The passage from
+realisation to CNF uses the clause argument above and inspection
+of the generators. The generators have no formal proof of
+faithfulness to the sign conditions.
+
+The script \texttt{mus.py} uses PySAT to search the ten-face
+\texttt{encode.py} core by groups. It reports a group-minimal
+unsatisfiable core with 37 GP relations, 16 AD conditions,
+and 8 PL conditions, recorded in \path{code/mus.log}.
+Every retained group is present in the eight-face formula.
+The core's minimality is solver-reported. The eight-face
+certificates establish unsatisfiability of the corresponding
+eight-face formulas. A human-readable proof of the sign
+contradiction remains open.
+
+The literature search on 29 October 2026 covered Zenodo, arXiv,
+GitHub, OSF, the \texttt{openai/math} index, and the web. It
+found no earlier ten-face result and did not cover MathSciNet.
+Simutis's 1977 thesis remains unobtained. The existence
+classification in Corollary~\ref{thm:cond} depends on the
+unrefereed witness of Seamons. An AI review on 29 October 2026
+looked for flaws in the argument. The model identifier was
+unrecorded. No human has refereed the work.
+
+\section*{Use of AI}
+AI systems were used to run this project, including search, computation, verification and drafting parts of the text. The author directed the work, reviewed and edited the paper, and takes full responsibility for its contents.
 
 \begin{thebibliography}{9}
-\bibitem{GS} B.~Gr\"unbaum and L.~Szilassi, Geometric realizations of special toroidal complexes,
-  \emph{Contrib.\ Discrete Math.} 4(1) (2009) 21--39, doi:10.55016/ojs/cdm.v4i1.61986.
-\bibitem{G99} B.~Gr\"unbaum, Acoptic polyhedra, in \emph{Advances in Discrete and Computational Geometry},
-  Contemp.\ Math.\ 223 (1999) 163--199.
-\bibitem{Seamons} J.~W.~G.~Seamons, A torus with eleven convex quadrilateral faces, Zenodo (2026),
-  doi:10.5281/zenodo.23750303.
-\bibitem{BK} U.~Brehm and W.~K\"uhnel, Equivelar maps on the torus, \emph{European J.\ Combin.} 29 (2008)
-  1843--1861.
-\bibitem{cake} Y.~K.~Tan, M.~J.~H.~Heule and M.~O.~Myreen, Verified propagation redundancy and compositional UNSAT
-  checking in CakeML, \emph{Int.\ J.\ Softw.\ Tools Technol.\ Transf.} 25 (2023) 167--184.
+
+\bibitem{BK}
+U. Brehm and W. K\"uhnel,
+\emph{Equivelar maps on the torus},
+European Journal of Combinatorics \textbf{29} (2008), 1843--1861.
+\url{https://doi.org/10.1016/j.ejc.2008.01.010}.
+
+\bibitem{Gru}
+B. Gr\"unbaum,
+\emph{Acoptic polyhedra},
+Contemporary Mathematics \textbf{223} (1999), 163--199.
+\url{https://doi.org/10.1090/conm/223/03137}.
+
+\bibitem{GS}
+B. Gr\"unbaum and L. Szilassi,
+\emph{Geometric realizations of special toroidal complexes},
+Contributions to Discrete Mathematics \textbf{4} (2009),
+no.~1, 21--39.
+\url{https://doi.org/10.55016/ojs/cdm.v4i1.61986}.
+
+\bibitem{Sea}
+J. Seamons,
+\emph{A torus with eleven convex quadrilateral faces},
+Zenodo, 29 October 2026, \url{https://doi.org/10.5281/zenodo.23750303}.
+
 \end{thebibliography}
+
 \end{document}
