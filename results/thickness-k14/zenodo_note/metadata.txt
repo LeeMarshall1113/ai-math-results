@@ -14,4 +14,4 @@ Related identifiers:
   - <repository / software DOI>      (is supplemented by; LEE fills in after upload)
 License: CC BY 4.0 (note); code: MIT (to confirm with Lee)
 Language: English
-Version: v1 (technical fast-stake note; prose rewrite to follow as v2 on the same concept DOI)
+Version: v2 (prose rewrite, 2026-12-05; refereed by two models, citations audited)

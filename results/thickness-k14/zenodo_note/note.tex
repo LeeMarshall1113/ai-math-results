@@ -1,107 +1,527 @@
-\documentclass[11pt]{article}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[11pt]{amsart}
 \usepackage[hidelinks]{hyperref}
+
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\LEE}[1]{\textbf{[LEE: #1]}}
+
 \title{The geometric thickness of $K_{14}$ is 4}
 \author{Lee Marshall}
-\date{31 October 2026}
+\date{Revised 5 December 2026}
+
 \begin{document}
-\maketitle
 
 \begin{abstract}
-No straight-line drawing of $K_{14}$ has its edges split into three crossing-free layers, so the geometric
-thickness of $K_{14}$ is $4$. Together with the upper bound of Dillencourt, Eppstein and Hirschberg this completes
-the values of $\bar\theta(K_n)$ for $n\le 16$. The lower bound is a SAT computation over signotopes with a
-hull-size case split and an Euler-type edge bound; two independently written encoders give UNSAT, and every leaf
-LRAT proof was checked with \texttt{cake\_lpr}.
+We give a computer-assisted proof that the geometric thickness of
+$K_{14}$ is four. The upper bound follows from the general bound of
+Dillencourt, Eppstein and Hirschberg, and an explicit drawing with
+integer coordinates also attains it. For the lower bound, we reduce
+the existence of a three-layer drawing to satisfiability over
+rank-three signotopes. Two separately written SAT encoders implement
+the same reduction. The original runs record successful LRAT checks
+with \texttt{cake\_lpr} at all $659$ leaves of the two case trees used
+in the proof. An AI referee audited the computation and rechecked
+a sample of leaves. The result has yet to receive human peer review.
 \end{abstract}
 
-\section{Introduction}
-Dillencourt, Eppstein and Hirschberg \cite{DEH} bounded $\bar\theta(K_n)$ and left $K_{13}$ and $K_{14}$ open.
-Seamons showed $\bar\theta(K_{13})=3$ \cite{Seamons}. This note settles $K_{14}$.
+\maketitle
 
-\section{Statement}
-The geometric thickness $\bar\theta(G)$ is the least $t$ such that $G$ has a straight-line drawing whose edges split
-into $t$ crossing-free classes \cite{DEH}.
+\section{Introduction}
+
+The geometric thickness $\bar\theta(G)$ of a graph $G$ is the least
+number of layers in a straight-line drawing of $G$ whose edges are
+assigned to layers so that each layer is crossing-free. The vertices
+are distinct points, and an edge may meet a vertex only at an endpoint.
+
+Dillencourt, Eppstein and Hirschberg gave the upper bound
+$\bar\theta(K_n)\le \lceil n/4\rceil$ and a counting lower bound
+\cite[Theorems~2.1 and~3.1]{DEH}. Their Table~1 gives the values for
+$n\le 12$ and places both $\bar\theta(K_{13})$ and
+$\bar\theta(K_{14})$ in $\{3,4\}$. Their open problem~1 asks for both
+values. Their Theorem~4.1 establishes $\bar\theta(K_{15})=4$ using
+triangulation counting and Lemmas~4.2 and~4.3. Seamons gave a
+three-layer integer drawing of $K_{13}$ in a Zenodo preprint
+\cite{Sea}. The artifact checks that drawing in exact integer
+arithmetic as part of the construction below.
+
+This note revises the earlier Zenodo note reporting the same result
+\cite{Mar}.
+The artifact documents a search for prior work on 29 October 2026
+that covered Zenodo, arXiv, GitHub, OSF, the \texttt{openai/math}
+problem index, and the web. A targeted follow-up search of the web
+and indexed repository and preprint pages on 5 December 2026
+also found no earlier claim that $\bar\theta(K_{14})=4$.
+Recent work studies saturated drawings, the complexity of geometric
+thickness for multigraphs, and point-thickness variants
+\cite{BBGKPT,FKMPTV,LZ}.
 
 \begin{theorem}\label{thm:main}
-$\bar\theta(K_{14})=4$. Equivalently, no straight-line drawing of $K_{14}$ has its edges split into three
-crossing-free layers.
+$\bar\theta(K_{14})=4$.
 \end{theorem}
-\begin{itemize}
-\item Upper bound: $\bar\theta(K_n)\le\lceil n/4\rceil$ \cite[Thm.~2.1]{DEH}. An explicit integer drawing with four
-  layers: the three-layer $K_{13}$ drawing of \cite{Seamons} plus the point $(1000003,777781)$, whose $13$ edges form
-  the fourth layer.
-\item Lower bound: new, by the computation below.
-\end{itemize}
 
 \begin{corollary}
-With \cite{DEH} and \cite{Seamons}, $\bar\theta(K_n)$ is $1$ for $n\le 4$, $2$ for $5\le n\le 8$, $3$ for
-$9\le n\le 13$ and $4$ for $14\le n\le 16$.
+For $2\le n\le 16$, the value of $\bar\theta(K_n)$ is $1$ for
+$2\le n\le 4$, $2$ for $5\le n\le 8$, $3$ for $9\le n\le 13$,
+and $4$ for $14\le n\le 16$.
 \end{corollary}
 
-\section{Encoding}
-Points $1,\dots,n$ in general position, sorted by $x$; $X(a,b,c)$ is the orientation of $a<b<c$.
-\begin{description}
-\item[(S)] Signotope axioms on every 4-set \cite{FW,HS}.
-\item[(K)] $Y(pq,rs)\leftrightarrow[o(pqr)\ne o(pqs)]\wedge[o(rsp)\ne o(rsq)]$; crossing edges never share a layer.
-\item[(N)] Normal form $X(1,a,b)=+$ for $1<a<b$ \cite{HS}; layer value-precedence; (authors' encoder) the reflection
-  predicate of \cite{HS}.
-\item[(E)] With $h$ hull vertices and $U$ the set of uncrossed edges, $|L_k\cup U|+h\le 3n-3$ for each layer, and
-  $(t-1)|U|+th\le t(3n-3)-\binom n2$.
-\end{description}
+The values through $n=12$ are in \cite[Table~1]{DEH}. For $n=13$,
+Table~1 gives the lower bound and Seamons's drawing gives the
+upper bound. For $14\le n\le 16$, restriction to a copy of $K_{14}$
+gives the lower bound by Theorem~\ref{thm:main}, and the general
+upper bound gives four.
 
-\begin{lemma}\label{lem:sound}
-Every straight-line drawing of $K_n$ with $t$ crossing-free layers has an image satisfying (S), (K), (N), (E).
-\end{lemma}
-\begin{proof}[Proof outline]
-\begin{itemize}
-\item no collinear triple; rotation to distinct $x$; signotope axioms for $x$-sorted sets;
-\item projective map sending a hull vertex first and the rest in angular order; mirror if needed;
-\item triangulation edge count $3n-3-h$; uncrossed edges can join any layer; summing over layers.
-\end{itemize}
-\end{proof}
+The upper bound in Theorem~\ref{thm:main} is the case $n=14$ of
+\cite[Theorem~2.1]{DEH}. The artifact also gives an explicit witness.
+It adds $(1000003,777781)$ to the integer drawing of $K_{13}$
+from \cite{Sea}, retaining its three layers and assigning all
+$13$ new edges to a fourth layer. Those edges form a star. An exact
+integer check verifies the resulting drawing.
 
-\section{Case split and certificates}
-\begin{itemize}
-\item The normal form makes $1$, $2$, $n$ hull vertices. Cases by the other hull vertices $S\subseteq\{3,\dots,13\}$:
-  $|S|\le 2$ exactly ($67$ cases) and $|S|\ge3$ by $165$ covers $T\subseteq S$, $|T|=3$; $232$ cases.
-\item Optional sweep lemmas for $|S|\le 2$; a second run without them is also UNSAT.
-\item Cube-and-conquer with CaDiCaL 3.0.1: $307$ leaves per run. Every leaf LRAT verified by \texttt{cake\_lpr}
-  \cite{cake}.
-\item Independent encoder and cube partition (referee): $232$ roots, $352$ leaves, all verified.
-\item Completeness of each tree is checked separately, and every leaf CNF is regenerated and compared by SHA-256.
-\end{itemize}
+\section{From drawings to SAT}\label{sec:encoding}
 
-\section{Data and verification}
-Code, case trees with CNF and LRAT hashes, witnesses and a one-command checker: \url{https://github.com/LeeMarshall1113/ai-math-results}, archived on Zenodo, doi:10.5281/zenodo.23748157 (all versions).
-\begin{itemize}
-\item The LRAT proofs (about $56$\,GB in total) are not archived; \texttt{FULL=1 check\_all.sh} regenerates and
-  checks them in about $3.5$ hours on one thread.
-\item The encodings' soundness rests on Lemma~\ref{lem:sound} and the case split, proved by hand; there is no formal
-  proof that the generators implement them.
-\end{itemize}
+The two encoders are \texttt{gen.py}, written for the original
+computation, and \texttt{renc.py}, written in a separate Claude
+session during the audit. Both sessions used the same model family
+and worked from the same geometric reduction. The implementations
+were written separately. In particular, the audit session wrote
+\texttt{renc.py} from the definitions and a brief describing the
+method before reading \texttt{gen.py}.
 
-\section{Discussion}
-Open: a computer-free proof that $\bar\theta(K_{14})>3$, and the value of $\bar\theta(K_{17})$.
+\begin{definition}
+A rank-three signotope on the ordered ground set $\{1,\dots,n\}$
+assigns a sign $X(a,b,c)\in\{+,-\}$ to each triple $a<b<c$.
+For each $a<b<c<d$, the sequence
+\[
+X(a,b,c),\quad X(a,b,d),\quad X(a,c,d),\quad X(b,c,d)
+\]
+must change sign at most once.
+\end{definition}
 
-\section*{AI use}
-This work was carried out with AI assistance (Claude, Anthropic), directed by the author. The computations were
-independently re-implemented and checked, and the result was attacked by adversarial AI referees whose reports are
-in the repository. It has not been peer reviewed. The author is responsible for all content.
+We use the signotope axiom of Felsner and Weil
+\cite{FW} and the SAT encoding approach of Heule and
+Scheucher \cite{HS}.
 
-\begin{thebibliography}{9}
-\bibitem{DEH} M.~B.~Dillencourt, D.~Eppstein and D.~S.~Hirschberg, Geometric thickness of complete graphs,
-  \emph{J.\ Graph Algorithms Appl.} 4(3) (2000) 5--17, arXiv:math/9910185.
-\bibitem{Seamons} J.~W.~G.~Seamons, Zenodo (2026), doi:10.5281/zenodo.22239253.
-\bibitem{HS} M.~J.~H.~Heule and M.~Scheucher, Happy ending: an empty hexagon in every set of 30 points, in
-  \emph{TACAS 2024}, LNCS 14570, 61--80.
-\bibitem{FW} S.~Felsner and H.~Weil, Sweeps, arrangements and signotopes, \emph{Discrete Appl.\ Math.} 109 (2001)
-  67--94.
-\bibitem{cake} Y.~K.~Tan, M.~J.~H.~Heule and M.~O.~Myreen, Verified propagation redundancy and compositional UNSAT
-  checking in CakeML, \emph{Int.\ J.\ Softw.\ Tools Technol.\ Transf.} 25 (2023) 167--184.
+\subsection{Normal form}
+
+A straight-line drawing of $K_n$ has no collinear triple, since
+the middle vertex of such a triple would lie on the edge joining
+the other two. We use the $p_1$ normal form of \cite{HS}.
+Choose a hull vertex $p_1$ and use coordinates in which
+$p_1=(0,0)$ and every other vertex has $x>0$. Such coordinates
+exist by taking a supporting line that meets the hull only at $p_1$.
+The rays to the other vertices lie in the hull angle at $p_1$,
+which gives them a linear angular order. Their slopes $y/x$
+are distinct. Choose $M$ below all these slopes. For sufficiently
+small $\varepsilon>0$, the projective map
+\[
+(x,y)\longmapsto
+\left(\frac{y-Mx}{x+\varepsilon},-\frac{x}{x+\varepsilon}\right)
+\]
+gives $p_1$ the smallest first coordinate and puts the remaining
+vertices in increasing order of their original slopes from $p_1$.
+Indeed, their first coordinates tend to $y/x-M$ as
+$\varepsilon$ tends to zero, while $p_1$ maps to the origin.
+The denominator is positive on the entire hull. The map is
+invertible there and takes segments to segments, preserving
+crossings. Its homogeneous matrix has determinant $\varepsilon>0$,
+so it also preserves orientation. Label the images in order of
+their first coordinate. Then $X(1,a,b)=+$ for all $1<a<b\le n$.
+
+For $n=14$, \texttt{gen.py} also imposes the reflection predicate
+from \cite{HS}. Write $x_i$ for the Boolean value of $X(i,i+1,i+2)$,
+with $0$ for $-$ and $1$ for $+$. The predicate is
+\[
+A=(x_6,x_5,x_4,x_3,x_2)
+\ \le_{\mathrm{lex}}\
+B=(x_8,x_9,x_{10},x_{11},x_{12}),
+\qquad 0<1.
+\]
+Equal sequences are allowed. At each position the clauses require
+$A_i\le B_i$ when the preceding prefixes are equal. The prefix
+auxiliaries are forced true on equal prefixes and can be set to
+their exact equality values, which satisfies the clauses whenever
+$A\le_{\mathrm{lex}}B$.
+
+Reflecting the drawing and applying the normal form with the
+same distinguished vertex reverses the angular order of labels
+$2,\dots,14$. Put $\rho(i)=16-i$ for $i\ge 2$. For
+$2\le a<b<c$, the new sign is $X(\rho(c),\rho(b),\rho(a))$,
+because reflection and reversal each flip the sign. This
+exchanges $A$ and $B$. Thus at least one of the two drawings
+satisfies the predicate. Its hull pattern is covered by the cases
+in Section~\ref{sec:cases}, including when reflection changes the
+pattern. The encoder \texttt{renc.py} omits the reflection
+predicate. For either encoder, the drawing chosen can satisfy
+layer value-precedence by numbering the layers in order of
+first occurrence in that encoder's fixed edge order.
+
+\subsection{Signs, crossings, and layers}
+
+Let $o(p,q,r)$ be the orientation sign of an ordered triple of
+vertices, with $+$ denoting counterclockwise orientation. The
+variables $X(a,b,c)$ record $o(a,b,c)$ on increasing triples.
+For a drawing sorted by $x$, the signs satisfy the signotope
+axiom. To see this, write $s_{ij}$ for the slope from vertex $i$
+to vertex $j$, and put $u=s_{ab}$, $v=s_{bc}$, and $w=s_{cd}$
+for $a<b<c<d$. The four signs are the signs of
+\[
+v-u,\qquad s_{bd}-u,\qquad w-s_{ac},\qquad w-v.
+\]
+Here $s_{bd}$ is a weighted average of $v,w$, and $s_{ac}$
+is a weighted average of $u,v$, with positive weights. If the
+first and last signs agree, then $u,v,w$ are monotone in the
+corresponding direction, and all four signs agree. If the first
+sign is $+$ and the last is $-$, the only pattern with more
+than one sign change is $+,-,+,-$. It would require $w<u$
+from $s_{bd}<u$ and $w>u$ from $w>s_{ac}$. Negating the
+slopes rules out the opposite alternating pattern.
+
+For edges $pq$ and $rs$ with distinct endpoints, define the crossing
+indicator by
+\[
+Y(pq,rs)\ \Longleftrightarrow\
+ [o(p,q,r)\ne o(p,q,s)]\ \land\
+ [o(r,s,p)\ne o(r,s,q)].
+\]
+Each test says that the endpoints of one segment lie on opposite
+sides of the line through the other segment. Together they are
+equivalent to a crossing in general position. Orientations of
+triples in other orders are obtained from $X$ by permutation
+parity. For $a<b<c<d$, \texttt{gen.py} omits $ab$ versus $cd$
+because the two segments have disjoint $x$-intervals.
+The encoder \texttt{renc.py} retains all three pairings.
+Each edge $e$ has exactly one true layer variable $C(e,k)$, and
+a true crossing indicator forbids its two edges from sharing
+any layer. The layer partition of a drawing supplies these
+assignments directly.
+
+\subsection{Hull indicators and the Euler bounds}
+
+The Boolean $H_v$ is true precisely when $v$ lies in no triangle
+formed by three other vertices. In general position, containment
+is equivalent to lying on the interior side of each of the
+triangle's three directed edges. Both encoders define $H_v$
+by the negated disjunction of those triangle-containment
+predicates. Every vertex off the hull lies in a triangle of
+a triangulation of the hull polygon, while a hull vertex lies
+in no triangle of other vertices.
+
+Let $h$ be the number of hull vertices of the entire point set.
+A crossing-free graph on these $n$ points extends to a
+triangulation of the point set, with $3n-3-h$ edges by Euler's
+formula. Let $L_k$ be the edge set of layer $k$ and let $U$ be the
+set of edges of $K_n$ that cross no edge of the drawing. Each
+$L_k\cup U$ is crossing-free, so
+\[
+|L_k|+h\le |L_k\cup U|+h\le 3n-3.
+\]
+The per-layer bound imposed by \texttt{gen.py} is
+$|L_k|+h\le 3n-3$. The per-layer bound imposed by \texttt{renc.py}
+is $|L_k\cup U|+h\le 3n-3$.
+
+Each edge outside $U$ contributes once to the sum of the
+augmented layer sizes, and each edge in $U$ contributes $t$
+times. Thus summing the augmented bounds gives
+\[
+(t-1)|U|+th\le t(3n-3)-\binom{n}{2}.
+\]
+For $n=14$ and $t=3$, this is $2|U|+3h\le 26$, which both
+encoders impose. The uncrossed-edge clauses of \texttt{gen.py}
+force an edge's indicator to be true when all its crossing
+indicators are false. The encoder \texttt{renc.py} uses the
+full equivalence and forces its layer-union variable to be
+true whenever $C(e,k)$ or the uncrossed-edge indicator is true.
+
+A drawing supplies values for the crossing, containment,
+hull, and uncrossed-edge indicators from their geometric
+definitions. It can set the layer-union variables to the
+corresponding disjunctions and the precedence auxiliaries
+to the layer-occurrence predicates for edge prefixes. For
+each sequential cardinality counter, the auxiliary for a
+given prefix and threshold is set according to whether that
+prefix reaches the threshold. The geometric bounds ensure
+that the overflow clauses hold. The normal form and the
+reflection choice supply the orientation units and prefix
+equalities described above. The case and cube units are
+handled below. The search over abstract signotopes uses
+only the implication from a drawing to a satisfying assignment.
+
+\section{Case coverage and the lower bound}\label{sec:cases}
+
+In the normal form, vertices $1$ and $14$ are hull vertices
+because they are the unique $x$-extremes. Vertex $2$ is also
+a hull vertex. The inequalities $X(1,2,b)=+$ for every $b>2$
+put all other points strictly on one side of the line through
+$1$ and $2$, so the line supports the hull at the edge $12$.
+The units $H_1,H_2,H_{14}$ are therefore valid.
+
+Let $S$ be the set of hull vertices among $\{3,\dots,13\}$.
+The tree for \texttt{gen.py} uses one case $S=T$ for each set
+$T$ of size at most two, fixing all eleven hull indicators.
+This gives $1+11+55=67$ cases. It also uses one case
+$T\subseteq S$ for each three-element set $T$, fixing just
+the three positive indicators in $T$. These $165$ cases
+can overlap and cover every pattern with $|S|\ge 3$.
+The tree for \texttt{renc.py} branches in order on
+$H_3,\dots,H_{13}$, stopping at the third positive literal
+or when all eleven indicators have been assigned. Its $232$
+roots partition all $2^{11}$ patterns, as checked by enumeration.
+
+The proof uses the \texttt{gen.py} run made with
+\texttt{TK\_NOSWEEP=1} and the \texttt{renc.py} run. Either
+tree suffices. The artifact also records an earlier
+\texttt{gen.py} run that adds sweep clauses in the exact
+cases with $|S|\le 2$. The sweep run is not part of the proof.
+
+The cube-and-conquer runs \cite{HKWB}
+used CaDiCaL~3.0.1 \cite{CaD} with LRAT
+output \cite{LRAT} and a
+$300$-second time limit per node. The shipped drivers use
+\texttt{--lrat=true} and \texttt{--binary=false}, with
+\texttt{--congruence=false} as the default extra option to
+avoid an observed congruence-closure abort. The original
+manifests do not specify the effective solver options for
+each leaf.
+
+On timeout, a node was split on four orientation variables
+that had not yet been fixed in its cube. The $16$ children
+add the units for all their possible assignments, so any
+satisfying assignment at a split would satisfy one of its
+children. The coverage checks verify that every required root
+is present and every split reached from a root has all its
+children. The original runs recorded successful LRAT checks
+for all leaves reached in the two proof trees
+\cite{THM}.
+Induction from the leaves gives unsatisfiability at every
+root. A three-layer drawing of $K_{14}$ would yield a
+satisfying assignment in a root by the reduction and hull
+coverage above. This gives the lower bound and completes
+the proof of Theorem~\ref{thm:main}.
+
+\section{Certificates and verification}\label{sec:verification}
+
+The artifacts are in \path{results/thickness-k14} in the
+\texttt{ai-math-results} repository. The artifact version is
+pinned to Git commit
+\href{https://github.com/LeeMarshall1113/ai-math-results/tree/b088b415ef17e85f681d96d1a4e65ae780e3b20c/results/thickness-k14}{\nolinkurl{b088b415ef17e85f681d96d1a4e65ae780e3b20c}}.
+The table gives the first $16$ hexadecimal digits of the file
+hashes. The checksum file gives full SHA-256 hashes for the
+case trees and witnesses.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+File & SHA-256 prefix \\
+\hline
+\path{certs/tree_authors_sweep.jsonl} & \texttt{c39167e4970f8982} \\
+\path{certs/tree_authors_nosweep.jsonl} & \texttt{c61316409f65aaef} \\
+\path{certs/tree_referee.jsonl} & \texttt{ad5a99bbcc3fbc9a} \\
+\path{certs/witnesses/k14_t4_referee.json} & \texttt{7da005f87e15931e} \\
+\path{certs/CHECKSUMS.sha256} & \texttt{ce46bb9aa960b4c9} \\
+\hline
+\end{tabular}
+\end{center}
+
+A record is reachable if it is a required root or is obtained
+by following recorded child branches from such a root in the
+final tree. In the original sweep log, CaDiCaL aborts with
+exit code~3 had produced $135$ spurious split entries. After
+these splits were removed, $1417$ UNSAT records and two
+split records had no path from a required root. The published
+sweep tree omits those records and retains the $312$ reachable
+records, consisting of five splits and $307$ leaves. The
+coverage check starts from the required roots and checks
+every retained split, so pruning records outside that
+traversal leaves the checked coverage intact.
+
+The sweep and sweep-free runs of \texttt{gen.py} each have
+$307$ reachable leaves. Their summed elapsed leaf solve
+times were $2093$ and $2429$ seconds, and their LRAT totals
+were $16.6$ and $18.1$ GB, respectively. The \texttt{renc.py}
+run has $352$ reachable leaves, a summed elapsed leaf solve
+time of $3056$ seconds, and an LRAT total of $21.0$ GB.
+The times exclude timed-out parent nodes.
+
+Across the three original runs, all $966$ reachable leaf
+records carry an UNSAT status and a runner flag indicating
+that \texttt{cake\_lpr} reported \texttt{s VERIFIED UNSAT}.
+The manifests also record the SHA-256 hashes of the leaf CNF
+and the LRAT file, its size, and the solve time. The shipped
+runners hash the LRAT file after passing it to the checker
+and then delete it. The original coverage checks read the
+recorded flags and do not independently verify the identity
+of the LRAT file read by the checker. The documented replays
+consist of three leaves from a clean copy and $26$ leaves
+rechecked during the audit. The artifact does not document
+a full replay of the $966$ leaves from the public copy.
+
+\subsection{Default checks}
+
+From the result directory, with Python~3 and \texttt{python-sat}
+installed \cite{PySAT}, run
+\begin{verbatim}
+cd code && PY=python3 bash check_all.sh
+\end{verbatim}
+This checks the certificate file hashes, rebuilds and checks the
+four-layer witness, and checks four further exact four-layer
+drawings. It runs controls for both encoders, checks case and
+tree coverage, reads the recorded UNSAT and checker flags,
+and regenerates every leaf CNF for comparison with its recorded
+SHA-256 hash. This mode uses neither an external SAT solver
+binary nor the LRAT checker. The recorded clean-copy run took
+$56$ seconds, with reported memory usage under $1$ GB.
+
+For \texttt{gen.py}, the controls check that Seamons's $K_{13}$
+drawing, the five four-layer $K_{14}$ drawings, and three
+$K_{10}$ drawings with hull sizes $4$, $5$, and $6$ satisfy
+the production CNFs for their respective hull cases and layer
+counts. For \texttt{renc.py}, the table controls include SAT
+for $K_4$ with one layer, $K_8$ with two layers, and $K_{12}$
+with three layers, and UNSAT for $K_5$ with one layer and
+$K_9$ with two layers. The $K_{13}$ three-layer SAT control
+is enabled with \texttt{CONTROLS\_K13=1} and adds about
+five minutes. The default \texttt{renc.py} controls also
+check Seamons's drawing and $40$ random exact drawings
+on $9$ to $12$ vertices after normalization.
+
+\subsection{Full recertification}
+
+To regenerate and check the LRAT proofs, install CaDiCaL
+(tested with version~3.0.1) and \texttt{cake\_lpr}, then run
+from the result directory
+\begin{verbatim}
+cd code && FULL=1 CADICAL=cadical \
+  LRAT_CHECK="cake_lpr --CML_HEAP_SIZE=2500 --CML_STACK_SIZE=1000" \
+  bash check_all.sh
+\end{verbatim}
+For each reachable leaf this regenerates and hash-checks the
+CNF, runs CaDiCaL with the solver defaults described above,
+checks the new LRAT, hashes the proof file read by the
+checker, and deletes it. A full replay reruns the coverage
+checks against the replay manifests and requires a verified
+record with a matching CNF hash for every reachable leaf.
+The script reports whether the new LRAT hash matches the
+original. A different proof is accepted if it passes the
+LRAT check on the matching CNF.
+
+The script can resume from previously verified leaves.
+\texttt{TREES=referee} selects the \texttt{renc.py} tree,
+and \texttt{SAMPLE=k SEED=s} selects a reproducible sample
+of $k$ leaves per selected tree. The estimated cost for all
+three trees is about $3.5$ hours on one thread. In the recorded
+clean-copy replay with \texttt{SAMPLE=1 SEED=1}, one leaf
+from each tree was regenerated and solved. All three CNF
+hashes matched and all three regenerated proofs returned
+\texttt{s VERIFIED UNSAT}.
+
+\subsection{Audit and limits}
+
+The separate Claude session that wrote \texttt{renc.py} used
+its own cardinality counter implementation and case
+partition. Its exact model identifier was not recorded.
+It also rechecked $26$ leaves from the \texttt{gen.py} runs
+end to end. For each it regenerated the CNF, matched the
+recorded CNF hash, regenerated an LRAT proof, and obtained
+\texttt{s VERIFIED UNSAT}. The sample comprised ten random
+leaves from each \texttt{gen.py} tree and six additional
+leaves from hull sizes three and four. Its report,
+\path{referee/REFEREE.md}, recorded the verdict
+\texttt{SURVIVES} on 29 October 2026.
+
+An accepted LRAT proof establishes unsatisfiability of the
+CNF supplied to the checker without requiring a correct SAT
+solver. This step relies on the checker's input parsing and
+on the identity of the supplied CNF. The coverage scripts
+link the leaf CNFs to the roots and compare the regenerated
+CNF hashes to the manifests. For unreplayed leaves, the
+verification evidence in the artifact relies on the original
+runner's recorded checker flags. The geometric reduction
+rests on the arguments in Sections~\ref{sec:encoding}
+and~\ref{sec:cases}. The correspondence between those constraints
+and the two generator programs was audited and tested on
+controls and exact drawings. That correspondence still lacks
+a formal proof. A proof of the lower bound without the SAT
+computation remains open.
+
+\section*{Use of AI}
+AI systems were used to run this project, including search, computation, verification and drafting parts of the text. The author directed the work, reviewed and edited the paper, and takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+
+\bibitem{DEH}
+M.~B.~Dillencourt, D.~Eppstein, and D.~S.~Hirschberg,
+Geometric thickness of complete graphs,
+\emph{J. S. Graph Algorithms Appl.} \textbf{4} (2000), no.~3, 5--17.
+\url{https://arxiv.org/abs/math/9910185}.
+
+\bibitem{Sea}
+J.~Seamons,
+The geometric thickness of $K_{13}$ is three: An exact
+integer-coordinate witness,
+Zenodo preprint, 2 September 2026.
+\url{https://doi.org/10.5281/zenodo.22239253}.
+
+\bibitem{HS}
+M.~J.~H.~Heule and M.~Scheucher,
+Happy ending: an empty hexagon in every set of 30 points,
+in \emph{Tools and Algorithms for the Construction and Analysis
+of Systems}, TACAS 2024, LNCS 14570, 61--80.
+\url{https://arxiv.org/abs/2403.00737}.
+
+\bibitem{BBGKPT}
+P.~Bachmann, A.~Br\"otzner, M.~Goetze, P.~Kindermann, M.~Pfretzschner, and S.~Terziadis,
+Saturated drawings of geometric thickness $k$, preprint (2025).
+\url{https://arxiv.org/abs/2503.03577}.
+
+\bibitem{CaD}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt,
+CaDiCaL 2.0, in \emph{Computer Aided Verification}, CAV 2024, LNCS, 133--152.
+\url{https://doi.org/10.1007/978-3-031-65627-9_7}.
+
+\bibitem{LRAT}
+L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt, M.~Kaufmann, and P.~Schneider-Kamp,
+Efficient certified RAT verification, in \emph{Automated Deduction -- CADE 26}, LNCS (2017), 220--236.
+\url{https://doi.org/10.1007/978-3-319-63046-5_14}.
+
+\bibitem{FW}
+S.~Felsner and H.~Weil, Sweeps, arrangements and signotopes,
+\emph{Discrete Appl. Math.} \textbf{109} (2001), 67--94.
+\url{https://doi.org/10.1016/S0166-218X(00)00232-8}.
+
+\bibitem{FKMPTV}
+H.~F\"orster, P.~Kindermann, T.~Miltzow, I.~Parada, S.~Terziadis, and B.~Vogtenhuber,
+Geometric thickness of multigraphs is $\exists\mathbb{R}$-complete, preprint (2023).
+\url{https://arxiv.org/abs/2312.05010}.
+
+\bibitem{HKWB}
+M.~J.~H.~Heule, O.~Kullmann, S.~Wieringa, and A.~Biere,
+Cube and conquer: guiding CDCL SAT solvers by lookaheads, in \emph{Hardware and Software: Verification and Testing}, HVC 2011, LNCS (2012), 50--65.
+\url{https://doi.org/10.1007/978-3-642-34188-5_8}.
+
+\bibitem{PySAT}
+A.~Ignatiev, A.~Morgado, and J.~Marques-Silva,
+PySAT: a Python toolkit for prototyping with SAT oracles, in \emph{Theory and Applications of Satisfiability Testing}, SAT 2018, LNCS, 428--437.
+\url{https://doi.org/10.1007/978-3-319-94144-8_26}.
+
+\bibitem{LZ}
+W.~Liu and W.~Zhang, The point-thicknesses of complete multipartite graphs, preprint (2026).
+\url{https://arxiv.org/abs/2601.01734}.
+
+\bibitem{Mar}
+L.~Marshall, The geometric thickness of $K_{14}$ is 4, Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.23842785}.
+
+\bibitem{THM}
+Y.~K.~Tan, M.~J.~H.~Heule, and M.~O.~Myreen,
+Verified propagation redundancy and compositional UNSAT checking in CakeML,
+\emph{Int. J. Softw. Tools Technol. Transf.} \textbf{25} (2023).
+\url{https://doi.org/10.1007/s10009-022-00690-y}.
+
 \end{thebibliography}
+
 \end{document}
