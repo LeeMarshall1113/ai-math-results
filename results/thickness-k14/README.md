@@ -172,6 +172,7 @@ cd code && FULL=1 CADICAL=cadical LRAT_CHECK="cake_lpr --CML_HEAP_SIZE=2500 --CM
 
 ## AI disclosure
 
-This work was generated with AI (Claude, from Anthropic), directed by Lee Marshall. It was checked by two independent
+This work was generated with AI (Anthropic's Claude models, and OpenAI's Codex for some revisions of the note's text),
+directed by Lee Marshall. It was checked by two independent
 encoders and a formally verified LRAT checker, and attacked by a hostile AI referee. It has not been through human peer
 review. Please check the computations yourself with the checkers provided.
