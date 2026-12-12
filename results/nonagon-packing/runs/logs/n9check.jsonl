@@ -1,0 +1,3 @@
+{"cpu_s": 1080.453125, "digest": "2278351411cdcd51d98af1de47c8bfd82298f3a29fcd76a4f8286f5f2e01efca", "index": 301195, "n": 9, "nodes": 5057369, "open": 0, "stage": "hard_independent_replay"}
+{"cpu_s": 641.78125, "digest": "54eb7d39609fec65c4d9d79541aa73a894c6836484787defc41b3228b11c9738", "index": 643393, "n": 9, "nodes": 4872405, "open": 0, "stage": "hard_independent_replay"}
+{"cells": 2, "check_bits": 256, "checker_sha256": "f5a886d8e66bd456d9daa7468bda9eedd56d5d2d07632bf511ae0d83f96b97e0", "flint": "0.9.0", "index_sha256": "25b1b585f1634fa99a13b629a8ea95a0a7245d3362450092395777922f3e9c30", "manifest_sha256": "41e41275e95b2e8f431a9742a0d2dc924574e19e11cfde37e3b6c8db13a53434", "n": 9, "nodes": 9929774, "stage": "check", "status": "HARD_ACCEPT"}

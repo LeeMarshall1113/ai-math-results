@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+cd C:/Users/hackathon/Documents/GitHub/collatz-loop/research/polygon; export PYTHONPATH=C:/Users/hackathon/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Python/Python314/site-packages OMP_NUM_THREADS=1; PY=/c/Python314/python; O=pc186log; PIN9=41e41275e95b2e8f431a9742a0d2dc924574e19e11cfde37e3b6c8db13a53434
+/usr/bin/timeout 8000 $PY -u pc179.py produce --n 9 --fit pc177-fit --out pc186-n9 --pin $PIN9 --split derivative --pending-only --cell-seconds 3000 --seconds 7000 > $O/n9rest2.jsonl 2> $O/n9rest2.err; r=$?; echo "n9rest2 rc=$r" >> $O/rc9.txt; [ $r -eq 0 ] || exit 1
+/usr/bin/timeout 15000 $PY -u pc157.py check --n 9 --fit pc177-fit --out pc186-n9 --pin $PIN9 --seconds 14400 > $O/n9fullcheck.jsonl 2> $O/n9fullcheck.err; echo "n9fullcheck rc=$?" >> $O/rc9.txt; touch $O/n9full.done

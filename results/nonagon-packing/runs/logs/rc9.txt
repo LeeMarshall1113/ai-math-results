@@ -1,0 +1,7 @@
+seed9 rc=0
+n9prod rc=0
+n9check rc=0
+n9full rc=124
+n9rest rc=124
+n9rest2 rc=0
+n9fullcheck rc=0

@@ -1,0 +1,5 @@
+Zenodo bundle (DOI pending). Staged locally, not uploaded.
+n9-tapes.tar                  1,529,794,560 bytes (1.53 GB; 979,784 tapes + manifest; tar block padding inflates it, content is gzip tapes)  sha256 2a9a96cc8ae693cb7954cfa3b249811c85774dbf09375a0b1cf0ddbf59441c4a
+n9full-producer-log.jsonl.gz  48,404,075 bytes (545,265,957 bytes uncompressed)  sha256 c3112d814572ceed9f9f36d4b8c8511871b54b116d1036cc59ba1d124674b2b5
+Unpack n9-tapes.tar into results/nonagon-packing/runs/n9/ (gives tapes/ and manifest.json).
+Git content (results/nonagon-packing): about 0.3 MB.
