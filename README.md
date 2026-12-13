@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23748157.svg)](https://doi.org/10.5281/zenodo.23748157)
 
-**Sixteen computer-assisted mathematical results, each shipped with its certificates and a checker you can run yourself**, plus a series of December 2026 papers on the invariant subspace problem (see [Proof papers](#proof-papers-december-2026)).
+**Computer-assisted mathematical results, each shipped with its certificates and a checker you can run yourself**, plus December 2026 proof papers on invariant subspaces, Borel graphs, convex geometry and number theory (see [Proof papers](#proof-papers-december-2026)).
 
 By Lee Marshall, produced with AI assistance (Claude, Anthropic). The rule of this repository: you should not have to trust us. Every folder states exactly what is proved, what earlier work exists, and what the check does and does not cover.
 
@@ -89,13 +89,24 @@ Exact commands are in each folder's README.
 
 ## Proof papers (December 2026)
 
-Conventional proofs rather than certificates, each refereed by independent hostile AI reads and not yet peer reviewed. They build on the ℓ² counterexample of Claude (Anthropic, 2 Dec 2026).
+Conventional proofs rather than certificates, each refereed by independent hostile AI reads and not yet peer reviewed.
+
+**Invariant subspace problem.** These build on the ℓ² counterexample of Claude (Anthropic, 2 Dec 2026).
 
 - **One operator for every L^p.** A single operator with no non-trivial closed invariant subspace on every L^p[0,1], 1 < p < ∞, and on every separable rearrangement-invariant space (including L^1, Lorentz and Orlicz spaces), with a version on [0,∞). [repository](https://github.com/LeeMarshall1113/isp-lp-reflexive)
 - **Transfer.** Every separable Banach space with a complemented copy of ℓ² carries a transitive operator. [repository](https://github.com/LeeMarshall1113/isp-l2-transfer)
 - **Noncommutative L^p.** The same for the hyperfinite II_∞ factor, L^p([0,1]; S_p) and related spaces. [repository](https://github.com/LeeMarshall1113/isp-noncommutative-lp)
 
-Number theory: [GRH for Hecke L-functions of real quadratic fields](https://github.com/LeeMarshall1113/grh-hecke-real-quadratic) (a conditional extension of Alpöge's method) and [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
+**Borel graphs and Hedetniemi's conjecture (new, December 2026).** For every finite n ≥ 3 there are Borel graphs G and H with Borel chromatic numbers (ℵ₀, n+1, n) for G, H and G × H. By Hajnal's theorem no such triple occurs for ordinary chromatic numbers. This answers, for every gap-one pair (n, n+1) with n ≥ 4, a question of J. He (arXiv:2612.03444), whose construction gives n = 3; the note builds directly on He's preprint and states exactly what it uses. Two AI referee reads. [repository](https://github.com/LeeMarshall1113/borel-hedetniemi)
+
+**Hadwiger's covering problem in ℝ³, equality case (working draft).** Is I(K) = 8 only for parallelepipeds? Proved when K contains seven pairwise antipodal points (then I(K) = 7 unless K is a parallelepiped), with reductions of the general case and partial results for polytopes. Not yet read by a human expert. [repository](https://github.com/LeeMarshall1113/hadwiger-equality-r3)
+
+**Number theory:** [GRH for Hecke L-functions of real quadratic fields](https://github.com/LeeMarshall1113/grh-hecke-real-quadratic) (a conditional extension of Alpöge's method) and [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
+
+## Beyond mathematics
+
+- [Adding a digit operation to a small language model behind exact-zero gates](https://github.com/LeeMarshall1113/gated-reuse-injection) (December 2026): a new operation added to ten small trained transformers by editing weights directly. Hard gates keep the edit switched off elsewhere: on the checked inputs the edited network matches the original exactly, and the new operation is learned in 9 of 10 cases.
+- [Weight-space demos](https://github.com/LeeMarshall1113/weight-space-demos): four small interactive demos of changing an AI by editing its weights.
 
 ## How a result gets here
 
