@@ -1,5 +1,7 @@
 # Every convex body in ℝ³ is covered by 13 smaller homothetic copies
 
+**Superseded (24 Nov 2026):** Aiger, Har-Peled and Zuzic ([arXiv:2611.32334](https://arxiv.org/abs/2611.32334)) prove that every convex body in ℝ³ is covered by 8 smaller homothetic copies, which is sharp (the cube needs 8). The certificate here remains a checkable proof of the weaker bound 13, with the corrections to the H₃ ≤ 14 argument noted below.
+
 **Status: computer-assisted. Exact LP certificate (7,561,583 leaves) checked by two separately written exact
 checkers; the reduction from the certificate to the theorem is formalised in Lean 4 with no `sorry`; hostile AI
 referee, two rounds; no human peer review.**

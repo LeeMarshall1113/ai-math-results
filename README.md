@@ -35,13 +35,6 @@ limsup ex(n, {C3, C4}) / (n/2)^{3/2} ≥ 1.0000968…, up from 1.0000452… (How
 - **Check:** `python vcheck.py 659 1,2,3,4,5,6,7 1,2,3,4,5,6,7,8,9,10,11` in `code/`.
 - **Links:** [repository](https://github.com/LeeMarshall1113/c3c4-free-bound) · [release v1.0](https://github.com/LeeMarshall1113/c3c4-free-bound/releases/tag/v1.0)
 
-### Hadwiger covering in ℝ³: 13 copies suffice
-Every convex body in ℝ³ is covered by 13 smaller homothetic copies, so H₃ ≤ 13. The previous published bound was 14 (Prymak, 2023). Also corrects two points in the H₃ ≤ 14 argument.
-
-- **Evidence:** exact LP certificate (7.56 million leaves) checked by two separately written exact checkers; the reduction is formalised in Lean 4 with the certificate as an axiom.
-- **Check:** `cd results/hadwiger-h3/code && bash check_sample.sh` (about 4 min; the full check is about 45 CPU-hours with the Zenodo data).
-- **Links:** [folder](results/hadwiger-h3) · [standalone repository](https://github.com/LeeMarshall1113/hadwiger-h3) · [DOI 10.5281/zenodo.24451161](https://doi.org/10.5281/zenodo.24451161)
-
 ### Regular heptagons: the double lattice is the densest packing
 Every packing of congruent regular heptagons in the plane has density at most the Kuperberg double-lattice density (2/97)(−111 + 492u − 356u²), u = cos(π/7), about 0.8927. This was the conjectured optimum; local optimality is due to Kallus–Kusner, and the method follows Hales–Kusner for the pentagon.
 
@@ -83,6 +76,7 @@ No nontrivial positive Collatz cycle has 111 or fewer local minima. An extension
 | **Erdős problem #580 (vertex form)** for n ≤ 21; n = 20 and 21 are new | LRAT proofs checked by `cake_lpr`, plus cited theorems | quick mode; full run about 6 CPU-hours | [erdos-580](results/erdos-580) |
 | **Ulam's packing conjecture near the ball.** Holds for origin-symmetric convex bodies within Banach–Mazur distance 1 + 6·10⁻⁸ of the ball | Interval arithmetic | about 1 s | [ulam-explicit-radius](results/ulam-explicit-radius) |
 | **Lonely runner, 8, 9 and 10 runners.** Formally checked certificates for cases already proved in the literature (not new theorems) | LRAT proofs checked by `cake_lpr` | see folder | [lonely-runner-8-10](results/lonely-runner-8-10) |
+| **Hadwiger covering in ℝ³: H₃ ≤ 13**, improving Prymak's 14 (2023) and correcting two points in that argument. Since superseded by Aiger–Har-Peled–Zuzic, who prove the sharp bound 8 ([arXiv:2611.32334](https://arxiv.org/abs/2611.32334)); kept as an exact, checkable certificate | Exact LP certificate (7.56 million leaves), two separately written exact checkers; reduction in Lean 4 with the certificate as an axiom | about 4 min sample; full check about 45 CPU-hours ([DOI](https://doi.org/10.5281/zenodo.24451161)) | [hadwiger-h3](results/hadwiger-h3) |
 | **Turán density of K₄⁻:** π(K₄⁻) < 0.28674302. Since superseded by Lidický–Volec (0.2865, arXiv 2610.33850); kept as an exact, checkable certificate | Exact rational flag-algebra certificate | about 25 min | [turan-k4minus](results/turan-k4minus) |
 
 Exact commands are in each folder's README.
