@@ -40,6 +40,7 @@ A repeating pattern of identical Reuleaux triangles (rounded, curved triangles) 
 
 - **Evidence:** an explicit closed-form construction of density about 0.929567; an interval certificate for the double-lattice bound; a second certificate proving, for each finite period, strict local optimality up to moving the whole packing. Not yet peer reviewed.
 - **Check:** code and reference outputs accompany the record on Zenodo.
+- **Earlier work:** Atkinson, Jiao and Torquato (Phys. Rev. E 86 (2012) 031302, [arXiv:1405.0245](https://arxiv.org/abs/1405.0245)) studied curved triangles, including the Reuleaux triangle at k = 1/√3. Their main text reports dense packings for nearby members of that family (k measures the curvature of the sides) but gives no density for the Reuleaux triangle itself. We have not consulted their Supplemental Material.
 - **Links:** [DOI 10.5281/zenodo.25474566](https://doi.org/10.5281/zenodo.25474566)
 
 ### New (December 2026): affine maps that collapse no orbit
@@ -66,7 +67,7 @@ Every packing of congruent regular heptagons in the plane has density at most th
 ### No two-intersection set of type (2,5) in PG(3,9)
 No set of points of PG(3,9) meets every line in exactly 2 or exactly 5 points (so no set of type (2,5) or (5,8) with respect to lines). Stated as the first open case by Gavrilyuk–Matkin (2018) and Ihringer (2025).
 
-- **Evidence:** SAT with cube splitting; every refutation has an LRAT proof checked by `cake_lpr`; full local regeneration; adversarially reviewed by OpenAI's GPT, run through Codex (no human referee yet). Not compared with Penttila–Royle's planar classification.
+- **Evidence:** SAT with cube splitting; every refutation has an LRAT proof checked by `cake_lpr`; full local regeneration; adversarially reviewed by OpenAI's GPT, run through Codex (no human referee yet). The planar classification agrees with Penttila–Royle's (Des. Codes Cryptogr. 6 (1995)) in class counts and stabiliser orders; no point-by-point comparison.
 - **Check:** `cd results/pg39-type25`, then the replay scripts in the README (about 11 min, one thread).
 - **Links:** [folder](results/pg39-type25) · [standalone repository](https://github.com/LeeMarshall1113/pg39-type25) · [DOI 10.5281/zenodo.24451165](https://doi.org/10.5281/zenodo.24451165) · [certificates DOI 10.5281/zenodo.24259948](https://doi.org/10.5281/zenodo.24259948)
 
@@ -78,7 +79,7 @@ No set of points of PG(3,9) meets every line in exactly 2 or exactly 5 points (s
 - **Links:** [folder](results/polygon-n4) · [DOI 10.5281/zenodo.23748158](https://doi.org/10.5281/zenodo.23748158)
 
 ### Collatz: no cycle with 111 or fewer local minima
-No nontrivial positive Collatz cycle has 111 or fewer local minima. An extension to 133 is computed (two independent codes per table value, two chain implementations per m) but not formally verified.
+No nontrivial positive Collatz cycle has 111 or fewer local minima. An extension to 133 is computed (two independent codes per table value, two chain implementations per m) but not formally verified. Q. Gu reports an improved bound in the preprint [“Nontrivial Collatz cycles have at least 170 local minima”](https://doi.org/10.5281/zenodo.25225225) (15 Dec 2026; not checked by us).
 
 - **Evidence:** reviewed by a domain expert. Lean 4, kernel-checked, conditional on one published input (Barina's verification to 2^71), stated in the folder.
 - **Check:** `lake build Collatz && lake env lean scripts/Statement.lean` in [collatz-m-cycles](https://github.com/LeeMarshall1113/collatz-m-cycles) (about 9–10 h).
