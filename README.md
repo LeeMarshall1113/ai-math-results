@@ -128,3 +128,8 @@ If you find an error, a gap, or earlier work we missed, please open an issue. Ea
 ## AI disclosure
 
 The work in this repository was generated with AI (Claude, from Anthropic; some later results also used OpenAI's Codex), directed by Lee Marshall. Each result was checked by independent verifiers and attacked by hostile AI referees, whose reports are included where they exist. None of it has been through human peer review unless a result's README says so. Please check the certificates yourself where a check is provided.
+
+---
+
+> *"But prove all things; hold fast that which is good."*
+> — 1 Thessalonians 5:21 (Douay-Rheims)
