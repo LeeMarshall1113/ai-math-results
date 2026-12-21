@@ -21,6 +21,13 @@ cd ../../polygon-n4/proof/indep3 && python -I check3.py                        #
 
 ## Headline results
 
+### New (December 2026): A last-merger bound for three-element selection networks
+We prove that any comparison network selecting the three largest of $n$ keys needs at least $2n-6+\lfloor\log_2 n\rfloor$ comparisons for $n\ge 5$, within one comparison of Yao's upper bound. The bounds coincide at $n=2^j, 2^j+1, 2^j+2$ for every $j\ge 3$. The exact values for $j\ge 5$ are new to our knowledge, while Tomar's computations had already established the cases $j=3,4$.
+
+- **Evidence:** A written proof requiring no computer search, with separate computational checks of small cases. OpenAI Codex found the proof and Claude independently checked it. Only AI models have refereed the proof so far. It awaits human review.
+- **Check:** Download `yao-lastmerger-code.zip` from the Zenodo record, extract it and run `python reproduce.py` with NumPy installed. The checks take a few minutes.
+- **Links:** [DOI 10.5281/zenodo.25500097](https://doi.org/10.5281/zenodo.25500097).
+
 ### New (December 2026): packing regular polygons with 9, 11 and 13 sides
 How much of the plane can identical regular polygons cover without overlapping? For each of these three shapes, the proposed upper bound matches a double lattice: two repeating arrangements of the shape that fit together. If the argument holds, no packing can do better, even with free rotation and no repeating pattern.
 
