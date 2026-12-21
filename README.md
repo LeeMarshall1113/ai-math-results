@@ -21,6 +21,20 @@ cd ../../polygon-n4/proof/indep3 && python -I check3.py                        #
 
 ## Headline results
 
+### New (December 2026): packing regular polygons with 9, 11 and 13 sides
+How much of the plane can identical regular polygons cover without overlapping? For each of these three shapes, the proposed upper bound matches a double lattice: two repeating arrangements of the shape that fit together. If the argument holds, no packing can do better, even with free rotation and no repeating pattern.
+
+- **Evidence:** joining the polygon centres forms triangles whose areas control the density. An interval calculation checks whole ranges of configurations, splitting them as needed and recording a certificate (a checkable record) for each estimate. Computer-assisted; the written arguments were reviewed by AI referees and await human refereeing.
+- **Check:** the full certificate trees (several GB) are available on request through Zenodo or a GitHub issue until their release with a forthcoming more general result. No runnable check is published yet.
+- **Links:** [DOI 10.5281/zenodo.25474381](https://doi.org/10.5281/zenodo.25474381)
+
+### New (December 2026): a packing of Reuleaux triangles denser than any double lattice
+A repeating pattern of identical Reuleaux triangles (rounded, curved triangles) in three orientations covers about 92.96% of the plane. A certificate shows every double lattice (two repeating arrangements of the shape that fit together) covers at most 92.8343%.
+
+- **Evidence:** an explicit closed-form construction of density about 0.929567; an interval certificate for the double-lattice bound; a second certificate proving, for each finite period, strict local optimality up to moving the whole packing. Not yet peer reviewed.
+- **Check:** code and reference outputs accompany the record on Zenodo.
+- **Links:** [DOI 10.5281/zenodo.25474566](https://doi.org/10.5281/zenodo.25474566)
+
 ### New (December 2026): affine maps that collapse no orbit
 A negative answer to a question asked by Frick (2017) and by Blagojević, Frick and Sadovek (2026): for every r divisible by 6, 10 or 14, every dimension d ≥ 1 and every k in the range from their threshold up to rd/2, there is an affine map from the k-fold join of the 2r-cycle to ℝ^d, with integer vertex labels, that collapses no Z/r-orbit. Explicit base cases r = 6, 10, 14 plus a lifting argument.
 
