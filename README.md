@@ -8,6 +8,8 @@ By Lee Marshall, produced with AI assistance (Claude, Anthropic). The rule of th
 
 **Not a mathematician?** Try the [interactive page](https://leemarshall1113.github.io/ai-math-results/) (four of the problems as things you can play with), or read [In plain words](PLAIN-LANGUAGE.md): what each result says, why it mattered, and why a computer-checked proof can be trusted.
 
+**All records:** [Zenodo community lee-marshall-math](https://zenodo.org/communities/lee-marshall-math) · ORCID [0009-0002-3071-6328](https://orcid.org/0009-0002-3071-6328)
+
 **Status at a glance:** 2 results reviewed by a domain expert · 2 with Lean 4 components · 7 with proofs checked by the formally verified checker `cake_lpr` · none peer reviewed by a journal yet.
 
 ## Start here: check one in a minute
