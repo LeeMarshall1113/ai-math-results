@@ -26,14 +26,14 @@ We prove that any comparison network selecting the three largest of $n$ keys nee
 
 - **Evidence:** A written proof requiring no computer search, with separate computational checks of small cases. OpenAI Codex found the proof and Claude independently checked it. Only AI models have refereed the proof so far. It awaits human review.
 - **Check:** Download `yao-lastmerger-code.zip` from the Zenodo record, extract it and run `python reproduce.py` with NumPy installed. The checks take a few minutes.
-- **Links:** [DOI 10.5281/zenodo.25500097](https://doi.org/10.5281/zenodo.25500097).
+- **Links:** [DOI 10.5281/zenodo.25500096](https://doi.org/10.5281/zenodo.25500096).
 
 ### New (December 2026): packing regular polygons with 9, 11 and 13 sides
 How much of the plane can identical regular polygons cover without overlapping? For each of these three shapes, the proposed upper bound matches a double lattice: two repeating arrangements of the shape that fit together. If the argument holds, no packing can do better, even with free rotation and no repeating pattern.
 
 - **Evidence:** joining the polygon centres forms triangles whose areas control the density. An interval calculation checks whole ranges of configurations, splitting them as needed and recording a certificate (a checkable record) for each estimate. Computer-assisted; the written arguments were reviewed by AI referees and await human refereeing.
 - **Check:** the full certificate trees (several GB) are available on request through Zenodo or a GitHub issue until their release with a forthcoming more general result. No runnable check is published yet.
-- **Links:** [DOI 10.5281/zenodo.25474381](https://doi.org/10.5281/zenodo.25474381)
+- **Links:** [DOI 10.5281/zenodo.25474380](https://doi.org/10.5281/zenodo.25474380)
 
 ### New (December 2026): a packing of Reuleaux triangles denser than any double lattice
 A repeating pattern of identical Reuleaux triangles (rounded, curved triangles) in three orientations covers about 92.96% of the plane. A certificate shows every double lattice (two repeating arrangements of the shape that fit together) covers at most 92.8343%.
@@ -55,12 +55,12 @@ limsup ex(n, {C3, C4}) / (n/2)^{3/2} ≥ 1.0000968…, up from 1.0000452… (How
 
 - **Evidence:** exact rational constants; an exact girth ≥ 5 check of the full 859,995-vertex graph (about 6 min, one core); hostile AI referee read.
 - **Check:** `python vcheck.py 659 1,2,3,4,5,6,7 1,2,3,4,5,6,7,8,9,10,11` in `code/`.
-- **Links:** [repository](https://github.com/LeeMarshall1113/c3c4-free-bound) · [release v1.0](https://github.com/LeeMarshall1113/c3c4-free-bound/releases/tag/v1.0)
+- **Links:** [repository](https://github.com/LeeMarshall1113/c3c4-free-bound) · [release v1.0](https://github.com/LeeMarshall1113/c3c4-free-bound/releases/tag/v1.0) · [DOI 10.5281/zenodo.24990979](https://doi.org/10.5281/zenodo.24990979)
 
 ### Regular heptagons: the double lattice is the densest packing
 Every packing of congruent regular heptagons in the plane has density at most the Kuperberg double-lattice density (2/97)(−111 + 492u − 356u²), u = cos(π/7), about 0.8927. This was the conjectured optimum; local optimality is due to Kallus–Kusner, and the method follows Hales–Kusner for the pentagon.
 
-- **Evidence:** rigorous interval branch-and-bound (about 125.6 million boxes, none stuck) plus a certified tube of 1,530 charts; two hostile AI audits. Not formally verified. The certificates are rerunnable logs, not a stored per-box proof; the folder's caveats say exactly which slices were rerun from scratch.
+- **Evidence:** rigorous interval branch-and-bound (about 125.6 million boxes, none stuck) plus a certified tube of 1,530 charts; two hostile AI audits. Not formally verified. The certificates are rerunnable logs, not a stored per-box proof; the folder's caveats say exactly which slices were rerun from scratch. A [third party](https://github.com/bochencs/pc854-regular-heptagon-packing-proof) reports that an independent clean-room re-sweep closed all 99 of 99 roots with none stuck. The geometric lemmas have not been reviewed by a human referee.
 - **Check:** `cd results/heptagon-packing`, then see the README (one slice takes minutes to hours).
 - **Links:** [folder](results/heptagon-packing) · [standalone repository](https://github.com/LeeMarshall1113/heptagon-packing) · [DOI 10.5281/zenodo.24451167](https://doi.org/10.5281/zenodo.24451167)
 
@@ -90,10 +90,10 @@ No nontrivial positive Collatz cycle has 111 or fewer local minima. An extension
 | Result | Evidence | Check | Folder |
 |---|---|---|---|
 | **Karp's evasiveness conjecture, n = 10 (partial).** A non-evasive monotone graph property on ten vertices must be of Angel–Borja type 5; eight of the nine types are excluded, four of them new. Type 5 is open, so n = 10 is not settled | Exact finite checks on explicit permutation groups, conditional on cited theorems of Smith and Oliver; replayed by the authors only | about 2 min, standard library | [karp10-partial](results/karp10-partial) |
-| **No projective (75,4,12,5) set in PG(3,7).** Equivalently, no two-weight [75,4,63] code over GF(7) with weights 63 and 70 | LRAT proofs checked by `cake_lpr` | see repository | [pg37-two-weight](https://github.com/LeeMarshall1113/pg37-two-weight) |
-| **X-ray numbers in ℝ³: six incompatible points force a prism, and Conjecture C (X ≥ 5 ⇒ X = ω) for 3-polytopes with at most 8 vertices.** Related to the Bezdek–Zamfirescu X-ray conjecture | Written proof of Theorem P; DRUP proofs replayed end to end (two checkers for n ≤ 7), exact Farkas identity for one type | about 5 s quick check; full replay about 27 CPU-hours | [xray3-convex](results/xray3-convex) |
-| **No torus with 10 convex quadrilateral faces.** The F = 10 case of Grünbaum–Szilassi Conjecture 3.2; with Seamons's 11-face torus (2026) it settles which face counts occur | LRAT proofs checked by `cake_lpr`; two independently written encoders agree | about 2 min | [torus-quad10](results/torus-quad10) |
-| **Geometric thickness of K₁₄ is 4.** With the Dillencourt–Eppstein–Hirschberg upper bound (2000), this completes θ̄(Kₙ) for n ≤ 16 | LRAT proofs checked by `cake_lpr`; two encoders with separate case trees agree | about 1 min (full: 3.5 h) | [thickness-k14](results/thickness-k14) |
+| **No projective (75,4,12,5) set in PG(3,7).** Equivalently, no two-weight [75,4,63] code over GF(7) with weights 63 and 70 | LRAT proofs checked by `cake_lpr` | see repository | [pg37-two-weight](https://github.com/LeeMarshall1113/pg37-two-weight) · [DOI 10.5281/zenodo.24990986](https://doi.org/10.5281/zenodo.24990986) |
+| **X-ray numbers in ℝ³: six incompatible points force a prism, and Conjecture C (X ≥ 5 ⇒ X = ω) for 3-polytopes with at most 8 vertices.** Related to the Bezdek–Zamfirescu X-ray conjecture | Written proof of Theorem P; DRUP proofs replayed end to end (two checkers for n ≤ 7), exact Farkas identity for one type | about 5 s quick check; full replay about 27 CPU-hours | [xray3-convex](results/xray3-convex) · [DOI 10.5281/zenodo.24890822](https://doi.org/10.5281/zenodo.24890822) |
+| **No torus with 10 convex quadrilateral faces.** The F = 10 case of Grünbaum–Szilassi Conjecture 3.2; with Seamons's 11-face torus (2026) it settles which face counts occur | LRAT proofs checked by `cake_lpr`; two independently written encoders agree | about 2 min | [torus-quad10](results/torus-quad10) · [DOI 10.5281/zenodo.23842783](https://doi.org/10.5281/zenodo.23842783) |
+| **Geometric thickness of K₁₄ is 4.** With the Dillencourt–Eppstein–Hirschberg upper bound (2000), this completes θ̄(Kₙ) for n ≤ 16 | LRAT proofs checked by `cake_lpr`; two encoders with separate case trees agree | about 1 min (full: 3.5 h) | [thickness-k14](results/thickness-k14) · [DOI 10.5281/zenodo.23842785](https://doi.org/10.5281/zenodo.23842785) |
 | **Lonely runner, tight instances for 6 and 7 speeds.** Classifies every speed set attaining the bound; answers Perarnau–Serra's Problem 1 for 7 and 8 runners and gives Kravitz's Conjecture 8.3 for 7 and 8 speeds | Strict Malikiosis–Santos–Schymura bound (proved in full) plus prime gates; two independent implementations agree exactly | about 2 h | [lonely-runner-tight-6-7](results/lonely-runner-tight-6-7) |
 | **Erdős problem #580 (vertex form)** for n ≤ 21; n = 20 and 21 are new | LRAT proofs checked by `cake_lpr`, plus cited theorems | quick mode; full run about 6 CPU-hours | [erdos-580](results/erdos-580) |
 | **Ulam's packing conjecture near the ball.** Holds for origin-symmetric convex bodies within Banach–Mazur distance 1 + 6·10⁻⁸ of the ball | Interval arithmetic | about 1 s | [ulam-explicit-radius](results/ulam-explicit-radius) |
@@ -109,20 +109,23 @@ Conventional proofs rather than certificates, each refereed by independent hosti
 
 **Invariant subspace problem.** These build on the ℓ² counterexample of Claude (Anthropic, 2 Dec 2026).
 
-- **One operator for every L^p.** A single operator with no non-trivial closed invariant subspace on every L^p[0,1], 1 < p < ∞, and on every separable rearrangement-invariant space (including L^1, Lorentz and Orlicz spaces), with a version on [0,∞). [repository](https://github.com/LeeMarshall1113/isp-lp-reflexive)
-- **Transfer.** Every separable Banach space with a complemented copy of ℓ² carries a transitive operator. [repository](https://github.com/LeeMarshall1113/isp-l2-transfer)
+- **One operator for every L^p.** A single operator with no non-trivial closed invariant subspace on every L^p[0,1], 1 < p < ∞, and on every separable rearrangement-invariant space (including L^1, Lorentz and Orlicz spaces), with a version on [0,∞). [repository](https://github.com/LeeMarshall1113/isp-lp-reflexive) · [DOI 10.5281/zenodo.24990977](https://doi.org/10.5281/zenodo.24990977)
+- **Transfer.** Every separable Banach space with a complemented copy of ℓ² carries a transitive operator. [repository](https://github.com/LeeMarshall1113/isp-l2-transfer) · [DOI 10.5281/zenodo.24990975](https://doi.org/10.5281/zenodo.24990975)
 - **Noncommutative L^p.** The same for the hyperfinite II_∞ factor, L^p([0,1]; S_p) and related spaces. [repository](https://github.com/LeeMarshall1113/isp-noncommutative-lp)
 
 **Borel graphs and Hedetniemi's conjecture (new, December 2026).** For every finite n ≥ 3 there are Borel graphs G and H with Borel chromatic numbers (ℵ₀, n+1, n) for G, H and G × H. By Hajnal's theorem no such triple occurs for ordinary chromatic numbers. This answers, for every gap-one pair (n, n+1) with n ≥ 4, a question of J. He (arXiv:2612.03444), whose construction gives n = 3; the note builds directly on He's preprint and states exactly what it uses. Two AI referee reads. [repository](https://github.com/LeeMarshall1113/borel-hedetniemi)
 
-**Hadwiger's covering problem in ℝ³, equality case (working draft).** Is I(K) = 8 only for parallelepipeds? Proved when K contains seven pairwise antipodal points (then I(K) = 7 unless K is a parallelepiped), with reductions of the general case and partial results for polytopes. Not yet read by a human expert. [repository](https://github.com/LeeMarshall1113/hadwiger-equality-r3)
+**Hadwiger's covering problem in ℝ³, equality case (working draft).** Is I(K) = 8 only for parallelepipeds? Proved when K contains seven pairwise antipodal points (then I(K) = 7 unless K is a parallelepiped), with reductions of the general case and partial results for polytopes. Not yet read by a human expert. [repository](https://github.com/LeeMarshall1113/hadwiger-equality-r3) · [DOI 10.5281/zenodo.25028835](https://doi.org/10.5281/zenodo.25028835)
 
-**Number theory:** [GRH for Hecke L-functions of real quadratic fields](https://github.com/LeeMarshall1113/grh-hecke-real-quadratic) (a conditional extension of Alpöge's method) and [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
+**Number theory:** [GRH for Hecke L-functions of real quadratic fields](https://github.com/LeeMarshall1113/grh-hecke-real-quadratic) (a conditional extension of Alpöge's method, [DOI 10.5281/zenodo.25133044](https://doi.org/10.5281/zenodo.25133044)) and [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
 
 ## Beyond mathematics
 
 - [Adding a digit operation to a small language model behind exact-zero gates](https://github.com/LeeMarshall1113/gated-reuse-injection) (December 2026): a new operation added to ten small trained transformers by editing weights directly. Hard gates keep the edit switched off elsewhere: on the checked inputs the edited network matches the original exactly, and the new operation is learned in 9 of 10 cases.
 - [Weight-space demos](https://github.com/LeeMarshall1113/weight-space-demos): four small interactive demos of changing an AI by editing its weights.
+- [Weight-space lab](https://github.com/LeeMarshall1113/weight-space-lab) is a working notebook on language models reading, writing and editing neural-network weights, with machine-checked proofs for some results. [DOI 10.5281/zenodo.24461265](https://doi.org/10.5281/zenodo.24461265)
+- [jetspace-scaffold-rsi](https://github.com/LeeMarshall1113/jetspace-scaffold-rsi) measured how hints about other fields plus distractors changed accuracy compared with no hints. Accuracy rose from 2% to 74% for `state` and fell from 48% to 0% for `dob`.
+- [jetspace-imitation-learning](https://github.com/LeeMarshall1113/jetspace-imitation-learning) studies imitation and reinforcement learning with a frozen JEPA world model. M0–M3 complete. The behaviour-cloning baseline reached 90.7% on held-out targets.
 
 ## How a result gets here
 
