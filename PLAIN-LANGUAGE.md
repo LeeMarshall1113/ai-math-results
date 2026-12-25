@@ -64,6 +64,14 @@ One way the conjecture could fail is a loop: a number that eventually returns to
 - **Lonely runner, 8 to 10 runners:** already-known cases, now with formally checked certificates.
 - **A density bound in hypergraph theory** that has since been beaten by others; kept because the certificate is exact and checkable.
 
+## Newer results (December 2026), one line each
+
+These are written proofs rather than certificates; AI referees have read them, no human expert has yet.
+
+- **Networks that pick out the three largest numbers:** the fewest comparison steps needed is now known exactly for every size, 2n - 6 + ceil(log2(n-2)); it was known only for small sizes and conjectured in general.
+- **Face counts of 6-dimensional solids:** the counts of corners, edges, faces and so on rise and then fall, with no dips in between, for every 6-dimensional convex solid.
+- **Packing regular polygons with an odd number of sides:** a conditional argument that the best known double-lattice pattern is the densest for every odd n from 7 on. Several of its assumptions are still unchecked.
+
 ## Where each result stands
 
 | Problem | Posed | State before | State now |

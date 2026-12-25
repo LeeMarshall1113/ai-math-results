@@ -23,7 +23,30 @@ cd ../../polygon-n4/proof/indep3 && python -I check3.py                        #
 
 ## Headline results
 
-### New (December 2026): A last-merger bound for three-element selection networks
+### New (December 2026): the exact size of networks that select the three largest elements
+U_3(n), the least number of comparators in a network that moves the three largest of $n$ inputs to three fixed lines, equals $2n-6+\lceil\log_2(n-2)\rceil$ for all $n\ge 4$. The upper bound is Yao's; Tomar proved equality for $n\le 18$ and conjectured it for all $n$. This supersedes the last-merger bound below.
+
+- **Evidence:** A written proof requiring no computer search. OpenAI Codex found the proof; Claude wrote the manuscript and refereed it, and a separate Codex session also refereed it. Both referees ran computer checks, included as code. Only AI models have refereed the proof so far. It awaits human review.
+- **Check:** Download `code.zip` from the Zenodo record and follow its README.
+- **Links:** [folder](results/yao-selection-networks) · [DOI 10.5281/zenodo.25642118](https://doi.org/10.5281/zenodo.25642118)
+
+### New (December 2026): f-vectors of 6-polytopes are unimodal
+Every convex 6-polytope satisfies $f_2-f_1\ge 14$, with equality only for the simplex, so by duality the f-vector of every 6-polytope is unimodal. Unimodality was known up to dimension 5 and is false from dimension 8. A second argument gives $f_1<f_2$ for every $d$-polytope with $d\ge 6$, which settles Björner's outer-quarters conjecture for $d\le 9$.
+
+- **Evidence:** a written proof that splits $2(f_2-f_1)$ into local terms, one per vertex, each bounded in two independent ways; reviewed line by line by AI agents. No independent human expert has checked it yet.
+- **Check:** the paper is on Zenodo; there is no separate runnable check.
+- **Links:** [folder](results/fvec6-polytopes) · [DOI 10.5281/zenodo.25638065](https://doi.org/10.5281/zenodo.25638065) (v1.0.1; v1.0 is [25608345](https://doi.org/10.5281/zenodo.25608345))
+
+### New (December 2026): double-lattice packings of every odd regular polygon, conditionally
+For regular polygons with an odd number of sides $n\ge 7$, we reduce the optimality of the double lattice to explicit local inequalities. For odd $n\ge 15$ the conclusion holds under stated hypotheses; with the earlier bounds for $n=7,9,11,13$ it extends to every odd $n\ge 7$. This is conditional: several hypotheses and checking steps are still open and are listed in the paper.
+
+- **Evidence:** computer-assisted, with a frozen archive of certificates and a receipts bundle whose hashes verify. Produced with AI agents and reviewed by AI agents; no independent human expert has checked the proofs, and it is not peer reviewed.
+- **Check:** the archive (89 MB) and receipts are on Zenodo only; see the folder for what the manifests cover.
+- **Links:** [folder](results/allodd-polygons) · [DOI 10.5281/zenodo.25554414](https://doi.org/10.5281/zenodo.25554414)
+
+### Superseded (December 2026): A last-merger bound for three-element selection networks
+_Superseded by the exact formula above; kept for the record._
+
 We prove that any comparison network selecting the three largest of $n$ keys needs at least $2n-6+\lfloor\log_2 n\rfloor$ comparisons for $n\ge 5$, within one comparison of Yao's upper bound. The bounds coincide at $n=2^j, 2^j+1, 2^j+2$ for every $j\ge 3$. The exact values for $j\ge 5$ are new to our knowledge, while Tomar's computations had already established the cases $j=3,4$.
 
 - **Evidence:** A written proof requiring no computer search, with separate computational checks of small cases. OpenAI Codex found the proof and Claude independently checked it. Only AI models have refereed the proof so far. It awaits human review.
