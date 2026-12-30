@@ -28,21 +28,21 @@ U_3(n), the least number of comparators in a network that moves the three larges
 
 - **Evidence:** A written proof requiring no computer search. OpenAI Codex found the proof; Claude wrote the manuscript and refereed it, and a separate Codex session also refereed it. Both referees ran computer checks, included as code. Only AI models have refereed the proof so far. It awaits human review.
 - **Check:** Download `code.zip` from the Zenodo record and follow its README.
-- **Links:** [folder](results/yao-selection-networks) · [DOI 10.5281/zenodo.25642118](https://doi.org/10.5281/zenodo.25642118)
+- **Links:** [folder](results/yao-selection-networks) · [DOI 10.5281/zenodo.25642117](https://doi.org/10.5281/zenodo.25642117)
 
 ### New (December 2026): f-vectors of 6-polytopes are unimodal
 Every convex 6-polytope satisfies $f_2-f_1\ge 14$, with equality only for the simplex, so by duality the f-vector of every 6-polytope is unimodal. Unimodality was known up to dimension 5 and is false from dimension 8. A second argument gives $f_1<f_2$ for every $d$-polytope with $d\ge 6$, which settles Björner's outer-quarters conjecture for $d\le 9$.
 
 - **Evidence:** a written proof that splits $2(f_2-f_1)$ into local terms, one per vertex, each bounded in two independent ways; reviewed line by line by AI agents. No independent human expert has checked it yet.
 - **Check:** the paper is on Zenodo; there is no separate runnable check.
-- **Links:** [folder](results/fvec6-polytopes) · [DOI 10.5281/zenodo.25638065](https://doi.org/10.5281/zenodo.25638065) (v1.0.1; v1.0 is [25608345](https://doi.org/10.5281/zenodo.25608345))
+- **Links:** [folder](results/fvec6-polytopes) · [DOI 10.5281/zenodo.25608344](https://doi.org/10.5281/zenodo.25608344) (all versions)
 
 ### New (December 2026): double-lattice packings of every odd regular polygon, conditionally
 For regular polygons with an odd number of sides $n\ge 7$, we reduce the optimality of the double lattice to explicit local inequalities. For odd $n\ge 15$ the conclusion holds under stated hypotheses; with the earlier bounds for $n=7,9,11,13$ it extends to every odd $n\ge 7$. This is conditional: several hypotheses and checking steps are still open and are listed in the paper.
 
 - **Evidence:** computer-assisted, with a frozen archive of certificates and a receipts bundle whose hashes verify. Produced with AI agents and reviewed by AI agents; no independent human expert has checked the proofs, and it is not peer reviewed.
 - **Check:** the archive (89 MB) and receipts are on Zenodo only; see the folder for what the manifests cover.
-- **Links:** [folder](results/allodd-polygons) · [DOI 10.5281/zenodo.25554414](https://doi.org/10.5281/zenodo.25554414)
+- **Links:** [folder](results/allodd-polygons) · [DOI 10.5281/zenodo.25554413](https://doi.org/10.5281/zenodo.25554413)
 
 ### Superseded (December 2026): A last-merger bound for three-element selection networks
 _Superseded by the exact formula above; kept for the record._
@@ -66,14 +66,14 @@ A repeating pattern of identical Reuleaux triangles (rounded, curved triangles) 
 - **Evidence:** an explicit closed-form construction of density about 0.929567; an interval certificate for the double-lattice bound; a second certificate proving, for each finite period, strict local optimality up to moving the whole packing. Not yet peer reviewed.
 - **Check:** code and reference outputs accompany the record on Zenodo.
 - **Earlier work:** Atkinson, Jiao and Torquato (Phys. Rev. E 86 (2012) 031302, [arXiv:1405.0245](https://arxiv.org/abs/1405.0245)) studied curved triangles, including the Reuleaux triangle at k = 1/√3. Their main text reports dense packings for nearby members of that family (k measures the curvature of the sides) but gives no density for the Reuleaux triangle itself. We have not consulted their Supplemental Material.
-- **Links:** [DOI 10.5281/zenodo.25474566](https://doi.org/10.5281/zenodo.25474566)
+- **Links:** [DOI 10.5281/zenodo.25474565](https://doi.org/10.5281/zenodo.25474565)
 
 ### New (December 2026): affine maps that collapse no orbit
 A negative answer to a question asked by Frick (2017) and by Blagojević, Frick and Sadovek (2026): for every r divisible by 6, 10 or 14, every dimension d ≥ 1 and every k in the range from their threshold up to rd/2, there is an affine map from the k-fold join of the 2r-cycle to ℝ^d, with integer vertex labels, that collapses no Z/r-orbit. Explicit base cases r = 6, 10, 14 plus a lifting argument.
 
 - **Evidence:** exact verification of each base case (r = 10: all 320,000 face representatives; r = 14: a certificate with rigorous error bounds, plus an independent exact replay of about 964 million faces); hostile AI referee reads. Not yet peer reviewed.
 - **Check:** `python verify.py`, `python verify10.py`, `python verify14.py` in the repository (each under 10 s).
-- **Links:** [repository](https://github.com/LeeMarshall1113/affine-orbit-collapse) · [release v2.0](https://github.com/LeeMarshall1113/affine-orbit-collapse/releases/tag/v2.0)
+- **Links:** [repository](https://github.com/LeeMarshall1113/affine-orbit-collapse) · [release v2.0](https://github.com/LeeMarshall1113/affine-orbit-collapse/releases/tag/v2.0) · [DOI 10.5281/zenodo.24990982](https://doi.org/10.5281/zenodo.24990982)
 
 ### New (December 2026): graphs with no triangles or 4-cycles (Erdős #573)
 limsup ex(n, {C3, C4}) / (n/2)^{3/2} ≥ 1.0000968…, up from 1.0000452… (Howe, Huffman, Kohlmeyer and Kruer, Nov 2026). Their construction and girth proof are used unchanged; the improvement is a larger parameter set that their argument allows.
@@ -85,9 +85,9 @@ limsup ex(n, {C3, C4}) / (n/2)^{3/2} ≥ 1.0000968…, up from 1.0000452… (How
 ### Regular heptagons: the double lattice is the densest packing
 Every packing of congruent regular heptagons in the plane has density at most the Kuperberg double-lattice density (2/97)(−111 + 492u − 356u²), u = cos(π/7), about 0.8927. This was the conjectured optimum; local optimality is due to Kallus–Kusner, and the method follows Hales–Kusner for the pentagon.
 
-- **Evidence:** rigorous interval branch-and-bound (about 125.6 million boxes, none stuck) plus a certified tube of 1,530 charts; two hostile AI audits. Not formally verified. The certificates are rerunnable logs, not a stored per-box proof; the folder's caveats say exactly which slices were rerun from scratch. A [third party](https://github.com/bochencs/pc854-regular-heptagon-packing-proof) reports that an independent clean-room re-sweep closed all 99 of 99 roots with none stuck. The geometric lemmas have not been reviewed by a human referee.
-- **Check:** `cd results/heptagon-packing`, then see the README (one slice takes minutes to hours).
-- **Links:** [folder](results/heptagon-packing) · [standalone repository](https://github.com/LeeMarshall1113/heptagon-packing) · [DOI 10.5281/zenodo.24451167](https://doi.org/10.5281/zenodo.24451167)
+- **Evidence:** rigorous interval branch-and-bound plus a certified tube of 1,530 charts. Version 1.3 of the Zenodo record adds a stored certificate for the 99-slice sweep (99 tapes) with a separate checker in Arb ball arithmetic. Not formally verified, not peer reviewed, and the geometric lemmas have not been reviewed by a human referee. A [third party](https://github.com/bochencs/pc854-regular-heptagon-packing-proof) reports that an independent clean-room re-sweep of an earlier release closed all 99 of 99 roots with none stuck.
+- **Check:** the certificate, checker and `verify_release.sh` are in the v1.3 Zenodo record; the folder here holds the earlier sweep code (`cd results/heptagon-packing`, then see the README).
+- **Links:** [folder](results/heptagon-packing) · [standalone repository](https://github.com/LeeMarshall1113/heptagon-packing) · [DOI 10.5281/zenodo.25703991](https://doi.org/10.5281/zenodo.25703991) (v1.3) · [all versions 10.5281/zenodo.24451167](https://doi.org/10.5281/zenodo.24451167)
 
 ### No two-intersection set of type (2,5) in PG(3,9)
 No set of points of PG(3,9) meets every line in exactly 2 or exactly 5 points (so no set of type (2,5) or (5,8) with respect to lines). Stated as the first open case by Gavrilyuk–Matkin (2018) and Ihringer (2025).
@@ -142,7 +142,35 @@ Conventional proofs rather than certificates, each refereed by independent hosti
 
 **Hadwiger's covering problem in ℝ³, equality case (working draft).** Is I(K) = 8 only for parallelepipeds? Proved when K contains seven pairwise antipodal points (then I(K) = 7 unless K is a parallelepiped), with reductions of the general case and partial results for polytopes. Not yet read by a human expert. [repository](https://github.com/LeeMarshall1113/hadwiger-equality-r3) · [DOI 10.5281/zenodo.25028835](https://doi.org/10.5281/zenodo.25028835)
 
-**Number theory:** [GRH for Hecke L-functions of real quadratic fields](https://github.com/LeeMarshall1113/grh-hecke-real-quadratic) (a conditional extension of Alpöge's method, [DOI 10.5281/zenodo.25133044](https://doi.org/10.5281/zenodo.25133044)) and [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
+**Number theory:** [zero density for quadratic twists](https://github.com/LeeMarshall1113/zero-density-quadratic-twists).
+
+## All results published on Zenodo
+
+Each DOI is the all-versions DOI, which resolves to the latest version.
+
+| Title | In one line | DOI |
+|---|---|---|
+| The exact size of networks that select the three largest elements | U_3(n) = 2n-6+⌈log₂(n-2)⌉ for all n ≥ 4. | [10.5281/zenodo.25642117](https://doi.org/10.5281/zenodo.25642117) |
+| A last-merger bound for three-element selection networks | Lower bound 2n-6+⌊log₂ n⌋; superseded by the exact formula. | [10.5281/zenodo.25500096](https://doi.org/10.5281/zenodo.25500096) |
+| Face numbers of 6-polytopes are unimodal | The f-vector of every convex 6-polytope is unimodal. | [10.5281/zenodo.25608344](https://doi.org/10.5281/zenodo.25608344) |
+| Regular heptagon packings: the Kuperberg double-lattice density is an upper bound | No packing of congruent regular heptagons beats the double lattice (current version [v1.3](https://doi.org/10.5281/zenodo.25703991)). | [10.5281/zenodo.24451167](https://doi.org/10.5281/zenodo.24451167) |
+| Conditional optimality of double-lattice packings for regular polygons with an odd number of sides n ≥ 7 | Reduction to explicit local inequalities; conditional. | [10.5281/zenodo.25554413](https://doi.org/10.5281/zenodo.25554413) |
+| Packing density bounds for regular polygons with 9, 11 and 13 sides | Upper bounds matching the double lattice. | [10.5281/zenodo.25474380](https://doi.org/10.5281/zenodo.25474380) |
+| A periodic packing of congruent Reuleaux triangles denser than the double lattice | A periodic packing of density about 0.92957. | [10.5281/zenodo.25474565](https://doi.org/10.5281/zenodo.25474565) |
+| Priority timestamp: Blind's density bound for disc packings extended to radius ratio 0.6595 (computer-assisted) | Hash-only record dating a private proof archive; the proof is not yet public. | [10.5281/zenodo.25760707](https://doi.org/10.5281/zenodo.25760707) |
+| No set of type (2,5) with respect to lines in PG(3,9) | No two-intersection set of this type exists. | [10.5281/zenodo.24451165](https://doi.org/10.5281/zenodo.24451165) |
+| Certificates for the non-existence of a set of type (2,5) with respect to lines in PG(3,9) | LRAT certificates for the result above. | [10.5281/zenodo.24259947](https://doi.org/10.5281/zenodo.24259947) |
+| No projective (75,4,12,5) set in PG(3,7) | Equivalently, no two-weight [75,4,63] code over GF(7) with weights 63 and 70. | [10.5281/zenodo.24990986](https://doi.org/10.5281/zenodo.24990986) |
+| Affine maps on joins of cycles that collapse no orbit | Negative answer to a question of Frick and of Blagojević, Frick and Sadovek. | [10.5281/zenodo.24990982](https://doi.org/10.5281/zenodo.24990982) |
+| A small improvement to the lower bound for ex(n, {C3, C4}) | Larger lower bound for graphs with no triangles or 4-cycles. | [10.5281/zenodo.24990979](https://doi.org/10.5281/zenodo.24990979) |
+| One operator without non-trivial closed invariant subspaces on every separable rearrangement-invariant space on [0,1] | A single transitive operator for all these spaces, including every L^p. | [10.5281/zenodo.24990977](https://doi.org/10.5281/zenodo.24990977) |
+| From l^2 to every Banach space with a complemented Hilbert subspace: transitive operators by factorization | Transfers transitive operators to such spaces. | [10.5281/zenodo.24990975](https://doi.org/10.5281/zenodo.24990975) |
+| Equality case of Hadwiger's covering problem in R^3: bodies with seven antipodal points | Partial results on when eight smaller copies are needed (working draft). | [10.5281/zenodo.25028835](https://doi.org/10.5281/zenodo.25028835) |
+| Every convex body in R^3 is covered by 13 smaller homothetic copies (H_3 <= 13) | Since superseded by the sharp bound 8. | [10.5281/zenodo.24451161](https://doi.org/10.5281/zenodo.24451161) |
+| Six incompatible points force a prism, and the X-ray number of polytopes with few vertices | X-ray results for 3-polytopes with few vertices. | [10.5281/zenodo.24890822](https://doi.org/10.5281/zenodo.24890822) |
+| collatz-m-cycles: no nontrivial positive Collatz cycle has 111 or fewer local minima (Lean 4) | Lean 4 proof, conditional on one published verification bound. | [10.5281/zenodo.23748153](https://doi.org/10.5281/zenodo.23748153) |
+| The geometric thickness of K14 is 4 | Completes the thickness of Kₙ for n ≤ 16. | [10.5281/zenodo.23842785](https://doi.org/10.5281/zenodo.23842785) |
+| No torus with ten convex quadrilateral faces | The F = 10 case of Grünbaum–Szilassi Conjecture 3.2. | [10.5281/zenodo.23842783](https://doi.org/10.5281/zenodo.23842783) |
 
 ## Beyond mathematics
 
